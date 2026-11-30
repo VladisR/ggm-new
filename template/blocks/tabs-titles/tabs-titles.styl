@@ -76,3 +76,48 @@
     display none
     &.is-visible
         display block
+
+
+.tabs-titles
+    &--type-2
+        border-color #515151
+        & ^[0]
+            &__name
+                margin-bottom lf(13px, 6px)
+                font-size lf(11, 14)
+                line-height 1.2
+                color #515151
+                letter-spacing 1%
+                font-weight 400
+            &__items
+                justify-content space-between
+                overflow visible
+                flex-wrap wrap
+            &__item
+                padding-bottom lf(9px, 8px)
+                font-size lf(12, 20)
+                line-height 1.2
+                letter-spacing 1%
+                text-transform none
+                font-weight 300
+                color var(--white)
+                opacity 0.3
+                &:hover
+                    color var(--white)
+                &.is-active
+                    opacity 1
+                    &:after
+                        display none
+
+.section-projects
+    .tabs-titles
+        margin-bottom lf(32px, 53px)
+        @media (min-width: $mq.md)
+            display flex
+            align-items center
+            &__items
+                margin-left auto
+                margin-right auto
+                padding-left 0
+                padding-right lf(85.39px, 90.2px, (768 1440))
+                align-self center

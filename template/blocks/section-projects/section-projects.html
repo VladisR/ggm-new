@@ -1,0 +1,128 @@
+<!-- start section-projects -->
+<section block="section-projects" class="section-padding-small">
+    <div elem="in" class="container">
+        {% include "blocks/section-index/section-index.html" %}
+        <h2 elem="title" class="h2-type2">
+            Проекты, которые
+            мы создавали вместе
+        </h2>
+        <div elem="grid">
+            {% for item in projectArticlesHead %}
+            <article elem="item">
+                <a elem="item-image" href="#" title="{{item.title}}" aria-label="{{item.title}}">
+                    <img loading="lazy" src="{{item.img}}" alt="">
+                </a>
+                <h3 elem="item-title">
+                    <a href="#" aria-label="{{item.title}}">{{item.title}}</a>
+                </h3>
+                <div elem="item-text">{{item.text}}</div>
+
+                {% if item.links %}
+                <div elem="item-links">
+                    {% for link in item.links %}
+                    <a block="decor-button" mods="small" href="{{ link.url | default('#') }}" aria-label="{{ link.text }}" >
+                        {{ link.text }}
+                        {{ _icon('arr-rt', { tag: 'span' }) }}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+        <div elem="tabs">
+            <div block="tabs-titles" mods="type-2">
+                <div elem="name">Еще материалы</div>
+                <div elem="items">
+                    <a elem="item" class="is-active" href="#" data-tab-target="0">Cерии статей</a>
+                    <a elem="item" href="#" data-tab-target="1">Интервью</a>
+                    <a elem="item" href="#" data-tab-target="2">Спецматериалы</a>
+                </div>
+            </div>
+        </div>
+        <div elem="body" class="is-active" data-tab-id="0">
+            {% for item in projectArticles %}
+            <article elem="item-h">
+                <div elem="item-h-first">
+                    <div elem="item-h-image">
+                        <a href="#" title="{{item.title}}" aria-label="{{item.title}}">
+                            <img loading="lazy" src="{{item.img}}" alt="">
+                        </a>
+                    </div>
+                    <h3 elem="item-h-title">
+                        <a href="#" aria-label="{{item.title}}">{{item.title}}</a>
+                    </h3>
+                </div>
+                <div elem="item-h-second">
+                    <div elem="item-h-text">{{item.text}}</div>
+                    <div elem="item-h-links">
+                        {% for link in item.links %}
+                        <a block="decor-button" mods="small" href="{{ link.url | default('#') }}" aria-label="{{ link.text }}">
+                            {{ link.text }}
+                            {{ _icon('arr-rt', { tag: 'span' }) }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div elem="body" data-tab-id="1">
+            {% for item in projectArticlesInterview %}
+            <article elem="item-h">
+                <div elem="item-h-first">
+                    <div elem="item-h-image">
+                        <img loading="lazy" src="{{item.img}}" alt="">
+                    </div>
+                    <h3 elem="item-h-title">
+                        <a href="#" aria-label="{{item.title}}">{{item.title}}</a>
+                    </h3>
+                </div>
+                <div elem="item-h-second">
+                    <div elem="item-h-text">{{item.text}}</div>
+                    <div elem="item-h-links">
+                        {% for link in item.links %}
+                        <a block="decor-button" mods="small" href="{{ link.url | default('#') }}" aria-label="{{ link.text }}">
+                            {{ link.text }}
+                            {{ _icon('arr-rt', { tag: 'span' }) }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div elem="body" data-tab-id="2">
+            {% for item in projectArticlesMaterials %}
+            <article elem="item-h">
+                <div elem="item-h-first">
+                    <div elem="item-h-image">
+                        <img loading="lazy" src="{{item.img}}" alt="">
+                    </div>
+                    <h3 elem="item-h-title">
+                        <a href="#" aria-label="{{item.title}}">{{item.title}}</a>
+                    </h3>
+                </div>
+                <div elem="item-h-second">
+                    <div elem="item-h-text">{{item.text}}</div>
+                    <div elem="item-h-links">
+                        {% for link in item.links %}
+                        <a block="decor-button" mods="small" href="{{ link.url | default('#') }}" aria-label="{{ link.text }}">
+                            {{ link.text }}
+                            {{ _icon('arr-rt', { tag: 'span' }) }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div elem="link">
+            <a block="decor-button" href="#" aria-label="Перейти к форматам и тарифам">
+                Перейти к форматам и тарифам
+                {{ _icon('arr-rt', { tag: 'span' }) }}
+            </a>
+        </div>
+    </div>
+</section>
+<!-- end section-projects -->

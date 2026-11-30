@@ -148,97 +148,224 @@ if (document.body.classList.contains('smooth-page')) {
 });
 
 class SlideAccordion {
-    constructor(selector, {
-        itemSelector, bodySelector,
-        activeClass, openedClass, closedClass,
-        duration = 300
-    } = {}) {
+    constructor(selector, { itemSelector, bodySelector, activeClass, openedClass, closedClass, duration = 300, destroy = null } = {}) {
         if (!selector || !itemSelector || !bodySelector || !activeClass || !openedClass || !closedClass) {
             return console.error('SlideAccordion: missing required options');
         }
-        Object.assign(this, { selector, itemSelector, bodySelector, activeClass, openedClass, closedClass, duration });
+        Object.assign(this, { selector, itemSelector, bodySelector, activeClass, openedClass, closedClass, duration, destroy });
         this.busy = false;
+        this.isDestroyed = false;
+        this.mql = null;
+        this.triggers = Array.from(document.querySelectorAll(this.selector));
+
+        this.handleTriggerClick = this.handleTriggerClick.bind(this);
+        this.handleMediaChange = this.handleMediaChange.bind(this);
+
         this.init();
     }
+
     init() {
-        document.querySelectorAll(this.selector).forEach(el => {
-            el.addEventListener('click', e => {
-                e.preventDefault();
-                if (!this.busy) this.toggle(el);
-            });
+        if (this.destroy) {
+            this.mql = window.matchMedia(`(min-width: ${this.destroy}px)`);
+            this.mql.addEventListener('change', this.handleMediaChange);
+
+            if (this.mql.matches) {
+                this.destroyInstance();
+                return;
+            }
+        }
+
+        this.enable();
+    }
+
+    enable() {
+        this.isDestroyed = false;
+        this.triggers.forEach(el => {
+            el.addEventListener('click', this.handleTriggerClick);
         });
     }
+
+    destroyInstance() {
+        this.isDestroyed = true;
+        this.busy = false;
+
+        this.triggers.forEach(trigger => {
+            trigger.removeEventListener('click', this.handleTriggerClick);
+            trigger.classList.remove(this.activeClass);
+
+            if (trigger.hasAttribute('aria-expanded')) {
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+
+            // Возвращаем исходный текст кнопки, если он был изменён через data-text
+            if (trigger.hasAttribute('data-original-text')) {
+                const originalText = trigger.getAttribute('data-original-text');
+                trigger.setAttribute('data-text', trigger.textContent.trim());
+                trigger.textContent = originalText;
+                trigger.removeAttribute('data-original-text');
+            }
+
+            const item = trigger.closest(this.itemSelector);
+            const body = item?.querySelector(this.bodySelector);
+
+            if (item) {
+                item.classList.remove(this.openedClass, this.closedClass);
+            }
+
+            if (body) {
+                body.style.removeProperty('display');
+                const propertiesToRemove = [
+                    'height', 'padding-top', 'padding-bottom',
+                    'margin-top', 'margin-bottom', 'overflow',
+                    'transition', 'box-sizing'
+                ];
+                propertiesToRemove.forEach(p => body.style.removeProperty(p));
+            }
+        });
+    }
+
+    handleMediaChange(e) {
+        if (e.matches) {
+            this.destroyInstance();
+        } else if (this.isDestroyed) {
+            this.enable();
+        }
+    }
+
+    handleTriggerClick(e) {
+        if (this.isDestroyed) return;
+        e.preventDefault();
+        if (!this.busy) {
+            this.toggle(e.currentTarget);
+        }
+    }
+
     toggle(trigger) {
         const item = trigger.closest(this.itemSelector);
         const body = item?.querySelector(this.bodySelector);
         if (!body) return;
+
         this.busy = true;
+
         // Железная проверка: если display: none в CSS, значит блок закрыт (isOpen = false)
         const isOpen = getComputedStyle(body).display !== 'none';
 
         trigger.classList.toggle(this.activeClass, !isOpen);
-        item.classList.toggle(this.openedClass, !isOpen);
-        item.classList.toggle(this.closedClass, isOpen);
 
-        // --- ДОБАВЛЕНО: Переключение aria-expanded ---
+        if (!isOpen) {
+            item.classList.add(this.openedClass);
+            item.classList.remove(this.closedClass);
+        }
+
+        // --- Переключение aria-expanded ---
         if (trigger.hasAttribute('aria-expanded')) {
             trigger.setAttribute('aria-expanded', !isOpen);
         }
-        // ----------------------------------------------
 
         const alternateText = trigger.getAttribute('data-text');
         if (alternateText) {
             const currentText = trigger.textContent.trim();
+            if (!trigger.hasAttribute('data-original-text')) {
+                trigger.setAttribute('data-original-text', currentText);
+            } else {
+                trigger.removeAttribute('data-original-text');
+            }
             trigger.textContent = alternateText;
             trigger.setAttribute('data-text', currentText);
         }
-        this.slide(body, !isOpen);
+
+        this.slide(body, item, !isOpen);
     }
-    slide(el, open) {
+
+    slide(el, item, open) {
         let targetHeight = 0;
+
         if (open) {
             el.style.display = 'block';
             el.style.height = 'auto';
             targetHeight = el.scrollHeight;
-            el.style.height = '0px';
+
+            // Начальное состояние перед открытием (всё в 0)
+            Object.assign(el.style, {
+                height: '0px',
+                paddingTop: '0px',
+                paddingBottom: '0px',
+                marginTop: '0px',
+                marginBottom: '0px',
+                overflow: 'hidden',
+                boxSizing: 'border-box'
+            });
         } else {
+            // Начальное состояние перед закрытием (фиксируем текущую высоту и отступы из CSS)
+            const styles = getComputedStyle(el);
             targetHeight = el.offsetHeight;
-            el.style.height = targetHeight + 'px';
+
+            Object.assign(el.style, {
+                height: targetHeight + 'px',
+                paddingTop: styles.paddingTop,
+                paddingBottom: styles.paddingBottom,
+                marginTop: styles.marginTop,
+                marginBottom: styles.marginBottom,
+                overflow: 'hidden',
+                boxSizing: 'border-box'
+            });
         }
-        Object.assign(el.style, {
-            overflow: 'hidden',
-            boxSizing: 'border-box',
-            paddingTop: '0',
-            paddingBottom: '0',
-            marginTop: '0',
-            marginBottom: '0',
-            transition: `height ${this.duration}ms, margin ${this.duration}ms, padding ${this.duration}ms`
-        });
+
+        // Принудительный reflow, чтобы браузер запомнил стартовые значения
         el.offsetHeight;
-        el.style.height = (open ? targetHeight : 0) + 'px';
+
+        // Включаем плавность
+        el.style.transition = `height ${this.duration}ms ease, margin ${this.duration}ms ease, padding ${this.duration}ms ease`;
+
+        if (open) {
+            // Очищаем отступы, чтобы они плавно вернулись к значениям из CSS
+            el.style.removeProperty('padding-top');
+            el.style.removeProperty('padding-bottom');
+            el.style.removeProperty('margin-top');
+            el.style.removeProperty('margin-bottom');
+            el.style.height = targetHeight + 'px';
+        } else {
+            // Плавно сводим всё в ноль
+            el.style.height = '0px';
+            el.style.paddingTop = '0px';
+            el.style.paddingBottom = '0px';
+            el.style.marginTop = '0px';
+            el.style.marginBottom = '0px';
+        }
+
         setTimeout(() => {
+            if (this.isDestroyed) return;
+
+            el.style.display = open ? 'block' : 'none';
+
             if (!open) {
-                el.style.display = 'none';
-            } else {
-                el.style.display = 'block';
+                item.classList.remove(this.openedClass);
+                item.classList.add(this.closedClass);
             }
+
             const propertiesToRemove = [
-                'height', 'padding-top', 'padding-bottom', 'margin-top', 'margin-bottom',
-                'overflow', 'transition', 'box-sizing'
+                'height', 'padding-top', 'padding-bottom',
+                'margin-top', 'margin-bottom', 'overflow',
+                'transition', 'box-sizing'
             ];
             propertiesToRemove.forEach(p => el.style.removeProperty(p));
+
             this.busy = false;
         }, this.duration);
     }
 }
 
-new SlideAccordion('.js-accordion-title', {
-  itemSelector: '.js-accordion-item',
-  bodySelector: '.js-accordion-body',
+
+
+
+new SlideAccordion('.section-tasks .js-accordion-title', {
+  itemSelector: '.section-tasks .js-accordion-item',
+  bodySelector: '.section-tasks .js-accordion-body',
   duration:     350,
   activeClass:  'is-active',
   openedClass:  'is-opened',
-  closedClass:  'is-closed'
+  closedClass:  'is-closed',
+  destroy: 992
 });
 
 

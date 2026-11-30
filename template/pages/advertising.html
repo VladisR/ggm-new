@@ -9,7 +9,7 @@ layout:
 ---
 
 {% set smoothPage = false %}
-{% set headerBtn = false %}
+{% set headerBtn = true %}
 
 {% extends "layout.html" %}
 
@@ -29,6 +29,35 @@ layout:
     %}
     {% include "blocks/section-audience/section-audience.html" %}
 
+    {% set sectionIndex = {
+        counter: '03',
+        name: 'задачи' }
+    %}
+    {% include "blocks/section-tasks/section-tasks.html" %}
+
+    {% set sectionIndex = {
+        counter: '04',
+        name: 'Избранные проекты' }
+    %}
+    {% include "blocks/section-projects/section-projects.html" %}
+
+    {% set sectionIndex = {
+        counter: '05',
+        name: 'отзывы' }
+    %}
+    {% include "blocks/section-reviews/section-reviews.html" %}
+
+    {% set sectionIndex = {
+        counter: '06',
+        name: 'партнеры' }
+    %}
+    {% include "blocks/section-partners/section-partners.html" %}
+
+    {% set sectionIndex = {
+        counter: '07',
+        name: 'Контакты' }
+    %}
+    {% include "blocks/section-contacts/section-contacts.html" %}
 
 {% endblock %}
 

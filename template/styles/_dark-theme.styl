@@ -985,3 +985,80 @@
 
     .side-events__item-info-text
         color var(--text-secondary)
+
+    .hero-advertising
+        &__content
+            &:before
+                display none
+        &__scroll-down
+            .svg-icon
+                fill var(--white)
+    .decor-button
+        color var(--white)
+
+    .section-index
+        color var(--white)
+        border-color var(--text-secondary)
+
+    .section-audience
+        background: linear-gradient(179.69deg, #091117 0.27%, #0F1B24 99.73%);
+
+    .section-audience__container
+        color var(--neutral-25)
+
+    .section-audience__footer
+        color var(--neutral-25)
+        border-color var(--neutral-25)
+
+    .section-tasks
+        background var(--navy-800)
+
+
+    .section-tasks
+        .section-tasks__item-title
+            button
+                color var(--white)
+
+    .section-tasks__item--dark-color
+        .section-tasks__item-title
+            button
+                color var(--dark)
+
+        .section-tasks__item-body-in
+                color #000
+
+    .section-projects
+        .tabs-titles__item
+            &:hover,
+            &.is-active
+                color var(--white)
+
+    .section-reviews
+        background var(--navy-800)
+
+    .section-reviews__pagination button.is-active
+        color var(--white)
+        border-color var(--white)
+
+    .section-reviews__controls
+        border-color var(--neutral-25)
+        .swiper-button
+            .svg-icon
+                fill var(--neutral-25)
+            &:hover
+                .svg-icon
+                    fill var(--teal-200)
+            &.swiper-button-disabled
+                opacity 1
+                .svg-icon
+                    fill #797F89
+
+    .section-contacts__grid
+        border-color var(--text-secondary)
+
+    .section-contacts__item-container
+        border-color var(--neutral-25)
+
+    @media (min-width: $mq.lg)
+        .section-reviews__content.swiper
+            border-top-color var(--text-secondary)

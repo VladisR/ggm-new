@@ -1,0 +1,120 @@
+.section-partners
+    padding-top lf(52px, 127px)
+    padding-bottom lf(52px, 127px)
+    background: #111;
+    color: var(--white);
+
+    .section-index
+        color currentColor
+        border-color currentColor
+
+    &__header
+        margin-bottom lf(40px, 108px)
+
+    &__title
+        color currentColor
+
+    &__text
+        color var(--neutral-400)
+        font-size lf(14, 18)
+        line-height lf(20px, 29.7px)
+
+    &__grid
+        display grid
+        grid-template-columns repeat(2, 1fr)
+        gap lf(42px, all) lf(36px, all)
+        margin-left lf(46.5px, all)
+        margin-right lf(46.5px, all)
+
+    &__item
+        display flex
+        justify-content center
+        align-items center
+        height lf(48px, 175px)
+        &-image
+            position relative
+            img
+                background none
+                display block
+                transition 0.3s opacity
+
+            .logo-colored
+                position absolute
+                left 0
+                top 0
+                opacity 0
+            &:hover
+                .logo-white
+                    opacity 1
+                .logo-colored
+                    opacity 1
+
+    &__item
+        &:nth-child(1)
+            img
+                width lf(72px, 175px)
+                height lf(24px, 46px)
+
+    &__item
+        &:nth-child(2)
+            img
+                width lf(72px, 206px)
+                height lf(24px, 44px)
+
+
+    &__item
+        &:nth-child(3)
+            img
+                width lf(72px, 207px)
+                height lf(42px, 109px)
+
+
+    &__item
+        &:nth-child(4)
+            img
+                width lf(72px, 194px)
+                height lf(24px, 30px)
+
+
+    &__item
+        &:nth-child(5)
+            img
+                width lf(72px, 139px)
+                height lf(24px, 49px)
+
+
+    &__item
+        &:nth-child(6)
+            img
+                width lf(72px, 178px)
+                height lf(24px, 29px)
+
+
+    &__item
+        &:nth-child(7)
+            img
+                width lf(72px, 189px)
+                height lf(24px, 48px)
+
+
+    &__item
+        &:nth-child(8)
+            img
+                width lf(72px, 138px)
+                height lf(24px, 53px)
+
+    @media (min-width: $mq.lg)
+        &__header
+            display flex
+        &__title
+            margin-bottom 0
+            width 60%
+        &__text
+            align-self flex-end
+            margin-left auto
+            width lf(275px, 306px)
+        &__grid
+            grid-template-columns repeat(4, 1fr)
+            margin-left 0
+            margin-right 0
+            gap 0

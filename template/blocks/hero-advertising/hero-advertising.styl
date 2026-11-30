@@ -64,13 +64,11 @@
             height lf(17px, all)
 
 
-    .decor-button
-        padding-top lf(8px, all)
-        padding-bottom lf(12px, all)
-
     @media (min-width: $mq.md)
         margin-top lf(-90px, -124px, (768 991))
         height 100svh
+        // max-height 86svh
+        max-height 1660px
         display flex
         justify-content flex-end
         align-items flex-end
@@ -124,7 +122,7 @@
 
     @media (min-width: $mq.lg)
         margin-top lf(-88px, -140px, (992 1440))
-        min-height 736px
+        min-height lf(532px, 560px, (992 1440))
         &__text
             max-width lf(580px, 640px)
 

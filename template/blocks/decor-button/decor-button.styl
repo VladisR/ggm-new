@@ -1,7 +1,7 @@
 .decor-button
     cursor pointer
     color var(--neutral-900)
-    border-bottom 1px solid var(--neutral-900)
+    border-bottom 1px solid currentColor
     padding-top lf(18px, all)
     padding-bottom lf(22px, all)
     font-size lf(12px, all)
@@ -15,10 +15,15 @@
     .svg-icon
         width lf(7px, all)
         height lf(7px, all)
-        fill parentColor
+        fill currentColor
         margin-left lf(28px, all)
         svg
             transition 0.3s all
+
+    &--small
+        padding-top lf(8px, all)
+        padding-bottom lf(12px, all)
+
     &:hover
         color var(--neutral-900)
         .svg-icon

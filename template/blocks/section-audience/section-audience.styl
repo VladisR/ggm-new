@@ -1,6 +1,10 @@
 .section-audience
+    background: linear-gradient(179.69deg, #FFFFFF 0.27%, #F4F4F4 99.73%);
+
     &__title
         margin-bottom lf(36px, 39px)
+    &__container
+        color var(--neutral-900)
     &__label
         font-size lf(15, 24)
         margin-bottom lf(4px, all)
@@ -42,7 +46,7 @@
                 height lf(14px, all)
     @media (min-width: $mq.md)
         &__container
-            padding-left lf(0px, 330px)
+            padding-left lf(160px, 330px)
         &__row
             display flex
         &__label
@@ -56,13 +60,16 @@
     @media (min-width: $mq.lg)
         &__footer
             display flex
+
         &__text
             width lf(550px, 666px)
-            flex none
+            // flex 1
             margin-right auto
             &:only-child
                 width auto
 
         &__links
             margin-top 0
-            width lf(300px, 526px)
+            margin-left 30px
+            flex none
+            width lf(329px, 515px)

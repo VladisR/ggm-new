@@ -1,0 +1,126 @@
+.section-reviews
+    padding-top lf(52px, 92px)
+    padding-bottom lf(52px, 92px)
+
+    &__header
+        margin-bottom lf(36px, 109px)
+
+    &__controls
+        display flex
+        align-items center
+        justify-content space-between
+        padding-bottom lf(0, 13px)
+        border-bottom 1px solid var(--neutral-900)
+
+        &-counter
+            font-size lf(11, all)
+            line-height lf(16px, all)
+
+        .swiper-button
+            width lf(20px, all)
+            height lf(47px, 56px)
+            display flex
+            position static
+            transform none
+            padding 0
+            background none
+            backdrop-filter none
+            border-radius 0
+            border 0
+            &:hover
+                background none
+                border 0
+            .svg-icon
+                fill var(--neutral-900)
+
+    &__container {}
+
+    &__content
+        min-height lf(368px, 489px)
+        &.swiper
+            margin-left 0
+            margin-right 0
+            padding-left 0
+            padding-right 0
+
+    &__item
+        &.swiper-slide {}
+
+        &-text
+            font-size lf(18, 36)
+            line-height lf(28px, 46px)
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 13;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+    &__pagination
+        margin-top lf(28px, 32px)
+        border-bottom 1px solid var(--light-grey)
+        &-in
+            margin-bottom -1px
+
+            display flex
+            flex-flow row
+            overflow hidden
+            overflow-x auto
+
+            scrollbar-height none
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            &::-webkit-scrollbar
+                display none
+
+        button
+            padding lf(12px, all) lf(20px, all)
+            border 0
+            font-size lf(12, all)
+            line-height lf(18px, all)
+            flex none
+            background none
+            color var(--neutral-600)
+            border-bottom 1px solid transparent
+            cursor pointer
+            &.is-active
+                color var(--neutral-900)
+                border-color currentColor
+
+    &__link
+        margin-top lf(36px, 78px)
+        .decor-button
+            width 100%
+            justify-content space-between
+
+    @media (min-width: $mq.md)
+        &__link
+            .decor-button
+                width auto
+                min-width 19%
+
+
+    @media (min-width: $mq.lg)
+        &__header
+            display flex
+            align-items flex-end
+
+        &__title
+            margin-bottom 0
+
+        &__container
+            margin-left lf(243px, 330px)
+
+        &__content
+            &.swiper
+                border-top 1px solid var(--neutral-800)
+                border-bottom 1px solid var(--light-grey);
+                padding-top lf(27px, all)
+                padding-bottom lf(27px, all)
+
+        &__controls
+            flex none
+            width lf(250px, 415px)
+            padding-right lf(0, 134px)
+
+        &__item-text
+            -webkit-line-clamp: 9;

@@ -1,0 +1,182 @@
+.section-projects
+    background #111
+    color var(--white)
+
+    .section-index
+        color var(--white)
+        border-color var(--neutral-500)
+
+    &__title
+        margin-top 0
+        color var(--white)
+        margin-bottom lf(36px, 87px)
+
+    &__grid
+        margin-bottom lf(52px, 148px)
+
+    &__item
+        margin-bottom lf(40px, all)
+
+        &:last-child
+            margin-bottom 0
+
+        > *
+            &:last-child
+                margin-bottom 0
+
+        &-image
+            display flex
+            margin-bottom lf(24px, 40px)
+            border-radius lf(5px, all)
+            overflow hidden
+            position relative
+            font-size 0
+            &:after
+                content ''
+                display inline-block
+                padding-top 44.32%
+
+            img
+                position absolute
+                left 0
+                top 0
+                display block
+                width 100%
+                height 100%
+                object-fit cover
+
+        &-title
+            font-size lf(20, 34)
+            line-height 1.2
+            letter-spacing -3%
+            margin-top 0
+            margin-bottom lf(12px, 16px)
+            color var(--white)
+            font-weight 400
+            &:hover
+                a
+                    color var(--teal-300)
+            a
+                text-decoration none
+                color currentColor
+
+        &-text
+            font-size lf(14, 16)
+            line-height lf(20px, 24px)
+            color var(--neutral-500)
+            br
+                display none
+
+        &-links
+            margin-top lf(24px, 20px)
+
+    .decor-button
+        color currentColor
+
+    &__body
+        display none
+        &.is-active
+            display block
+
+    &__item-h
+        padding-bottom lf(33px, 95px)
+        margin-bottom lf(32px, all)
+        border-bottom 1px solid #515151
+        &:last-child
+            margin-bottom 0
+
+        &-first
+            display flex
+            margin-bottom lf(12px, all)
+
+        &-image
+            width lf(88px, 152px)
+            height lf(88px, 152px)
+            flex none
+            border-radius lf(5px, all)
+            overflow hidden
+            margin-right lf(16px, 24px)
+            img
+                display block
+                width 100%
+                height 100%
+                object-fit cover
+
+        &-title
+            margin-top 0
+            margin-bottom 0
+            font-size lf(20, 31)
+            line-height 1.1
+            font-weight 400
+            letter-spacing -3%
+            color var(--white)
+            a
+                color currentColor
+                text-decoration none
+                &:hover
+                    color var(--teal-300)
+
+        &-text
+            font-size lf(14, 16)
+            color var(--neutral-400)
+            line-height lf(20px, all)
+            br
+                display none
+        &-links
+            margin-top lf(28px, 41px)
+            display flex
+            flex-wrap wrap
+            gap lf(24px, all)
+
+    &__link
+        margin-top lf(36px, 72px)
+        .decor-button
+            width 100%
+            justify-content space-between
+            .svg-icon
+                width lf(8.4px, all)
+                height lf(8.4px, all)
+
+    @media (min-width: $mq.md)
+        &__grid
+            display flex
+            flex-wrap wrap
+            gap lf(40px, 60px) lf(16px, 24px)
+
+        &__item
+            width 57.561%
+            margin-bottom 0
+            &:nth-child(2n)
+                width auto
+                flex 1
+
+            &-image
+                height lf(160px, 228px, (992 1440))
+                img
+                    position static
+                &:after
+                    display none
+
+            &-text
+                br
+                    display block
+
+        &__item-h
+            display flex
+            gap lf(40px, 60px) lf(16px, 24px)
+            &-first
+                padding-left lf(0, 44px)
+                width 57.561%
+                // width lf(400.56px, 702px)
+                margin-bottom 0
+            &-title
+                width lf(260px, 472px)
+            &-second
+                width auto
+                flex 1
+
+        &__link
+            text-align right
+            .decor-button
+                width auto
+                min-width lf(279px, 390px)
