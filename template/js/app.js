@@ -355,10 +355,18 @@ class SlideAccordion {
     }
 }
 
+new SlideAccordion('.js-accordion-title', {
+  itemSelector: '.js-accordion-item',
+  bodySelector: '.js-accordion-body',
+  duration:     350,
+  activeClass:  'is-active',
+  openedClass:  'is-opened',
+  closedClass:  'is-closed',
+});
 
 
 
-new SlideAccordion('.section-tasks .js-accordion-title', {
+new SlideAccordion('.section-tasks .js-accordion', {
   itemSelector: '.section-tasks .js-accordion-item',
   bodySelector: '.section-tasks .js-accordion-body',
   duration:     350,

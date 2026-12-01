@@ -2,24 +2,29 @@
 
 const header = document.querySelector('.header');
 const headerInBlock = document.querySelector('.header__in');
-const hero = document.querySelector('.hero');
+const heroes = document.querySelectorAll('.hero, .hero-pricing');
 
 if (header) {
-    const update = () => {
-        header.classList.toggle('is-scrolled', window.scrollY > 0);
+  const update = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 0);
 
-        if (hero) {
-            const heroBottom = hero.getBoundingClientRect().bottom;
-            const headerHeight = headerInBlock ? headerInBlock.offsetHeight : 0;
-            header.classList.toggle('is-hero-passed', (heroBottom / 3.5) <= headerHeight);
-        }
-    };
+    if (heroes.length > 0) {
+      const headerHeight = headerInBlock ? headerInBlock.offsetHeight : 0;
+      const isAnyHeroPassed = Array.from(heroes).some((hero) => {
+        const heroBottom = hero.getBoundingClientRect().bottom;
+        return (heroBottom / 3.5) <= headerHeight;
+      });
 
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    window.addEventListener('load', update);   // после восстановления скролла и загрузки картинок
-    update();                                  // на случай, если скрипт выполняется уже после load
+      header.classList.toggle('is-hero-passed', isAnyHeroPassed);
+    }
+  };
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update); // после восстановления скролла и загрузки картинок
+  update(); // на случай, если скрипт выполняется уже после load
 }
+
 
 document.querySelectorAll('.js-search-toggle').forEach(toggle => {
     toggle.addEventListener('click', function(e) {

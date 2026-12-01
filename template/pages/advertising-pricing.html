@@ -1,0 +1,28 @@
+---
+pageTitle: Advertising Pricing
+bodyClasses: advertising has-hero
+layout:
+    header: true
+    footer: true
+    left: false
+    right: false
+---
+
+{% set smoothPage = false %}
+{% set headerBtn = true %}
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+{% include "blocks/hero-pricing/hero-pricing.html" %}
+
+{% endblock %}
+
+{% block scripts %}
+    <link rel="stylesheet" href="js/swiper/swiper.min.css">
+    <script src="js/swiper/swiper-bundle.min.js" defer></script>
+{% endblock %}
+
+
+
