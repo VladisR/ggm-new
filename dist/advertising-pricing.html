@@ -18,7 +18,7 @@
   <link href="css/main.css" rel="stylesheet">
 </head>
 
-<body class="app advertising has-hero header-has-button">
+<body class="app advertising header-start-ghost header-has-button">
   <div class="app__wrapper">
     <!-- start mobile-menu -->
     <div class="mobile-menu js-menu">
@@ -400,30 +400,422 @@
         <!-- start hero-pricing -->
         <div class="hero-pricing">
           <div class="hero-pricing__image">
+            <picture>
+              <!-- Для экранов от 992px и выше (десктопы) -->
+              <source media="(min-width: 992px)" srcset="img/hero-pricing.jpg">
+              <!-- Для экранов меньше 992px (планшеты и мобильные) -->
+              <img width="1440" height="618" src="img/hero-pricing-s.jpg" alt="">
+            </picture>
           </div>
           <div class="hero-pricing__in container">
-            <!-- start breadcrumb -->
-            <nav class="breadcrumb container" aria-label="Вы здесь:">
-              <ol itemscope="" itemtype="https://schema.org/BreadcrumbList">
-                <li class="" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
-                  <a href="home.html" itemprop="item">
-                    <span itemprop="name">G Gate</span>
-                  </a>
-                </li>
-                <li class="" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
-                  <a href="#" itemprop="item">
-                    <span itemprop="name">Реклама</span>
-                  </a>
-                </li>
-                <li class="" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
-                  <span itemprop="name">Форматы и цены</span>
-                </li>
-              </ol>
-            </nav>
-            <!-- end breadcrumb -->
+            <div class="hero-pricing__content">
+              <!-- start breadcrumb -->
+              <nav class="breadcrumb container" aria-label="Вы здесь:">
+                <ol itemscope="" itemtype="https://schema.org/BreadcrumbList">
+                  <li class="" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
+                    <a href="home.html" itemprop="item">
+                      <span itemprop="name">G Gate</span>
+                    </a>
+                  </li>
+                  <li class="" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
+                    <a href="#" itemprop="item">
+                      <span itemprop="name">Реклама</span>
+                    </a>
+                  </li>
+                  <li class="" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
+                    <span itemprop="name">Форматы и цены</span>
+                  </li>
+                </ol>
+              </nav>
+              <!-- end breadcrumb -->
+              <div class="hero-pricing__label">G GATE MEDIA для бизнеса</div>
+              <h1 class="hero-pricing__title"> Размещение рекламы в G GATE MEDIA </h1>
+              <div class="hero-pricing__text"> Форматы, цены и требования к рекламным материалам — поможем найти подход, который приведет к вам нужную аудиторию. </div>
+              <div class="hero-pricing__button">
+                <a class="site-button" href="#formats" title="Смотреть форматы" aria-label="Смотреть форматы" data-anchor-target=""> Смотреть форматы </a>
+              </div>
+            </div>
           </div>
         </div>
         <!-- end hero-pricing -->
+        <!-- start reading-us -->
+        <section class="reading-us">
+          <div class="reading-us__in container">
+            <div class="reading-us__header">
+              <h2 class="reading-us__title h2-type3">Нас читают</h2>
+              <div class="reading-us__text"> Наша аудитория — это весь рынок iGaming, включая беттинг и affiliate-маркетинг: от операторов и провайдеров до тех, кто ежедневно льет трафик и строит команды. </div>
+            </div>
+            <div class="tabs-titles">
+              <div class="tabs-titles__items">
+                <a class="tabs-titles__item is-active" href="#" data-tab-target="0">Охваты</a>
+                <a class="tabs-titles__item" href="#" data-tab-target="1">Компании</a>
+                <a class="tabs-titles__item" href="#" data-tab-target="2">Специалисты и роли</a>
+              </div>
+            </div>
+            <div class="reading-us__body is-active" data-tab-id="0">
+              <div class="reading-us__grid s-col-3 xl-col-4">
+                <div class="reading-us__item">
+                  <div class="reading-us__item-number">25k+</div>
+                  <div class="reading-us__item-text">просмотров сайта
+                    <br> в месяц
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <div class="reading-us__item-number">7.6k+</div>
+                  <div class="reading-us__item-text">подписчиков
+                    <br> в GGM iGaming People
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <div class="reading-us__item-number">1.1k+</div>
+                  <div class="reading-us__item-text">средний охват поста
+                    <br> в GGM iGaming People
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <div class="reading-us__item-number">1.2k+</div>
+                  <div class="reading-us__item-text">подписчиков
+                    <br> в GGM NEWS
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <div class="reading-us__item-number">400+</div>
+                  <div class="reading-us__item-text">псредний охват поста
+                    <br> в GGM NEWS
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <div class="reading-us__item-number">2.1k+</div>
+                  <div class="reading-us__item-text">подписчиков
+                    <br> у медиаличностей
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <div class="reading-us__item-number">200k+</div>
+                  <div class="reading-us__item-text">ежемесячный охват
+                    <br> у медиаличностей
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <div class="reading-us__item-number">11k+</div>
+                  <div class="reading-us__item-text">просмотров на YouTube
+                    <br> ежемесячно
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="reading-us__body" data-tab-id="1">
+              <div class="reading-us__grid">
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Операторы</h3>
+                  <div class="reading-us__item-text"> Казино и беттинг-бренды, которые ищут партнеров и трафик </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Провайдеры</h3>
+                  <div class="reading-us__item-text"> Студии игр, агрегаторы и платформенные решения </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Партнерские программы</h3>
+                  <div class="reading-us__item-text"> CPA-сети и партнерки брендов </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Сервисы</h3>
+                  <div class="reading-us__item-text"> PWA, трекеры, антидетекты,
+                    <br> платежные решения
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Арбитражные команды</h3>
+                  <div class="reading-us__item-text"> In-hous и независимые
+                    <br> команды медиабаинга
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Агентства и медиа</h3>
+                  <div class="reading-us__item-text"> Маркетинг, PR и ивенты в iGaming </div>
+                </div>
+              </div>
+            </div>
+            <div class="reading-us__body" data-tab-id="2">
+              <div class="reading-us__grid">
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">C-level и владельцы</h3>
+                  <div class="reading-us__item-text"> Те, кто принимает
+                    <br> решения о партнерствах
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Affiliate-менеджеры</h3>
+                  <div class="reading-us__item-text"> Ведут партнеров
+                    <br> и условия сотредничества
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Медиабфйеры</h3>
+                  <div class="reading-us__item-text"> Каждый день льют трафик
+                    <br> и тестируют связки
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Тимлиды</h3>
+                  <div class="reading-us__item-text"> Строят
+                    <br> и маштабируют команды
+                  </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">BD и Sales</h3>
+                  <div class="reading-us__item-text"> Ищут новых клиентов и рынки </div>
+                </div>
+                <div class="reading-us__item">
+                  <h3 class="reading-us__item-title">Маркетологи и продакты</h3>
+                  <div class="reading-us__item-text"> Отвечают за продукт
+                    <br> и его продвижение
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="reading-us__button">
+              <a class="site-button" href="#" aria-label="Посмотреть отзывы и кейсы"> Посмотреть отзывы и кейсы </a>
+            </div>
+          </div>
+        </section>
+        <!-- end reading-us -->
+        <!-- start formats-and-prices -->
+        <section class="formats-and-prices" data-anchor-id="formats">
+          <div class="formats-and-prices__in container">
+            <h2 class="formats-and-prices__title h2-type3">Форматы и цены</h2>
+            <div class="formats-and-prices__grid">
+              <div class="formats-and-prices__item" data-url="format-content.html" data-url-hash="format-content">
+                <div class="formats-and-prices__item-image">
+                  <div class="formats-and-prices__item-badge">контент</div>
+                  <img loading="lazy" width="306" height="240" src="img/format-poster-1.jpg" alt="">
+                </div>
+                <div class="formats-and-prices__item-container">
+                  <h3 class="formats-and-prices__item-name">Спонсорская статья</h3>
+                  <div class="formats-and-prices__item-text">Публикация на сайте и анонсы в соцсетях.</div>
+                  <div class="formats-and-prices__item-footer">
+                    <div class="formats-and-prices__item-price">от $400</div>
+                    <div class="formats-and-prices__item-icon"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="formats-and-prices__item" data-url="format-special.html" data-url-hash="format-special">
+                <div class="formats-and-prices__item-image">
+                  <div class="formats-and-prices__item-badge">Спецпроект</div>
+                  <img loading="lazy" width="306" height="240" src="img/format-poster-2.jpg" alt="">
+                </div>
+                <div class="formats-and-prices__item-container">
+                  <h3 class="formats-and-prices__item-name">Редакционный спецпроект</h3>
+                  <div class="formats-and-prices__item-text">Серия из четырёх статей с продвижением.</div>
+                  <div class="formats-and-prices__item-footer">
+                    <div class="formats-and-prices__item-price">По запросу</div>
+                    <div class="formats-and-prices__item-icon"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="formats-and-prices__item" data-url="format-advertising.html" data-url-hash="format-advertising">
+                <div class="formats-and-prices__item-image">
+                  <div class="formats-and-prices__item-badge">НА САЙТЕ</div>
+                  <img loading="lazy" width="306" height="240" src="img/format-poster-3.jpg" alt="">
+                </div>
+                <div class="formats-and-prices__item-container">
+                  <h3 class="formats-and-prices__item-name">Баннерная реклама</h3>
+                  <div class="formats-and-prices__item-text">Баннеры, кнопки, pop-up и брендирование слайдера.</div>
+                  <div class="formats-and-prices__item-footer">
+                    <div class="formats-and-prices__item-price">По прайсу</div>
+                    <div class="formats-and-prices__item-icon"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="formats-and-prices__item">
+                <div class="formats-and-prices__item-image">
+                  <div class="formats-and-prices__item-badge">Соцсети</div>
+                  <img loading="lazy" width="306" height="240" src="img/format-poster-4.jpg" alt="">
+                </div>
+                <div class="formats-and-prices__item-container">
+                  <h3 class="formats-and-prices__item-name">Размещение в соцсетях</h3>
+                  <div class="formats-and-prices__item-text">Посты, карточки, сторис и нативные анонсы.</div>
+                  <div class="formats-and-prices__item-footer">
+                    <div class="formats-and-prices__item-price">По прайсу</div>
+                    <div class="formats-and-prices__item-icon"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="formats-and-prices__item">
+                <div class="formats-and-prices__item-image">
+                  <div class="formats-and-prices__item-badge">Видео</div>
+                  <img loading="lazy" width="306" height="240" src="img/format-poster-5.jpg" alt="">
+                </div>
+                <div class="formats-and-prices__item-container">
+                  <h3 class="formats-and-prices__item-name">YouTube</h3>
+                  <div class="formats-and-prices__item-text">Интервью, B2B-подкасты
+                    <br> и спонсорские ролики.
+                  </div>
+                  <div class="formats-and-prices__item-footer">
+                    <div class="formats-and-prices__item-price">По запросу</div>
+                    <div class="formats-and-prices__item-icon"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="formats-and-prices__item">
+                <div class="formats-and-prices__item-image">
+                  <div class="formats-and-prices__item-badge">Медийные лица</div>
+                  <img loading="lazy" width="306" height="240" src="img/format-poster-6.jpg" alt="">
+                </div>
+                <div class="formats-and-prices__item-container">
+                  <h3 class="formats-and-prices__item-name">Медийные лица</h3>
+                  <div class="formats-and-prices__item-text">Интеграции с Виталием и Александрой G GATE MEDIA.</div>
+                  <div class="formats-and-prices__item-footer">
+                    <div class="formats-and-prices__item-price">По запросу</div>
+                    <div class="formats-and-prices__item-icon"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="formats-and-prices__feedback">
+                <div class="formats-and-prices__feedback-label"> индивидуальное решение </div>
+                <div class="formats-and-prices__feedback-title h2"> Не нашли
+                  <br> подходящий формат?
+                </div>
+                <div class="formats-and-prices__feedback-text"> Напишите нашим менеджерам, и мы подберем решение для ваших задач. </div>
+                <div class="formats-and-prices__feedback-buttons">
+                  <a class="site-button" title="Связаться с менеджером" aria-label="Связаться с менеджером"> Связаться с менеджером </a>
+                  <a class="site-button site-button--ghost" title="Скачать медиакит" aria-label="Скачать медиакит"> Скачать медиакит </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- end formats-and-prices -->
+        <!-- start how-we-work -->
+        <section class="how-we-work">
+          <div class="how-we-work__in container">
+            <div class="how-we-work__header">
+              <h2 class="how-we-work__title h2-type3">Как мы работаем</h2>
+              <div class="how-we-work__text"> Прозрачные правила помогают сохранить качество медиа и сделать коммерческое партнерство предсказуемым. </div>
+            </div>
+            <div class="how-we-work__item js-accordion-item is-opened">
+              <h3 class="how-we-work__item-title js-accordion-title is-active">
+                <button class="how-we-work__item-title-button" aria-label="Как мы работаем">
+                  <div>Как мы работаем</div>
+                  <span class="how-we-work__item-title-icon"></span>
+                </button>
+              </h3>
+              <div class="how-we-work__item-body js-accordion-body">
+                <div class="how-we-work__item-body-in">
+                  <p> Наша ценность строится на балансе независимой журналистики и коммерческих партнерств. Поэтому даже полностью коммерческие размещения проходят базовый редакционный контроль: </p>
+                  <ul>
+                    <li> Фактические утверждения не должны вводить читателя в заблуждение; </li>
+                    <li> Материал должен соответствовать Редакционной политике G GATE MEDIA — Редакция оставляет за собой право внести правки в готовый материал партнера, если текст или визуал не соответствуют требованиям редполитики. </li>
+                    <li> К любому пакету долгосрочного партнерства можно добавить отдельный бюджет — обсуждается индивидуально. </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="how-we-work__item js-accordion-item">
+              <h3 class="how-we-work__item-title js-accordion-title">
+                <button class="how-we-work__item-title-button" aria-label="Как мы работаем">
+                  <div>Чего мы не делаем</div>
+                  <span class="how-we-work__item-title-icon"></span>
+                </button>
+              </h3>
+              <div class="how-we-work__item-body js-accordion-body">
+                <div class="how-we-work__item-body-in">
+                  <p> Наша ценность строится на балансе независимой журналистики и коммерческих партнерств. Поэтому даже полностью коммерческие размещения проходят базовый редакционный контроль: </p>
+                  <ul>
+                    <li> Фактические утверждения не должны вводить читателя в заблуждение; </li>
+                    <li> Материал должен соответствовать Редакционной политике G GATE MEDIA — Редакция оставляет за собой право внести правки в готовый материал партнера, если текст или визуал не соответствуют требованиям редполитики. </li>
+                    <li> К любому пакету долгосрочного партнерства можно добавить отдельный бюджет — обсуждается индивидуально. </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="how-we-work__item js-accordion-item">
+              <h3 class="how-we-work__item-title js-accordion-title">
+                <button class="how-we-work__item-title-button" aria-label="Как мы работаем">
+                  <div>Политика возврата средств</div>
+                  <span class="how-we-work__item-title-icon"></span>
+                </button>
+              </h3>
+              <div class="how-we-work__item-body js-accordion-body">
+                <div class="how-we-work__item-body-in">
+                  <p> Наша ценность строится на балансе независимой журналистики и коммерческих партнерств. Поэтому даже полностью коммерческие размещения проходят базовый редакционный контроль: </p>
+                  <ul>
+                    <li> Фактические утверждения не должны вводить читателя в заблуждение; </li>
+                    <li> Материал должен соответствовать Редакционной политике G GATE MEDIA — Редакция оставляет за собой право внести правки в готовый материал партнера, если текст или визуал не соответствуют требованиям редполитики. </li>
+                    <li> К любому пакету долгосрочного партнерства можно добавить отдельный бюджет — обсуждается индивидуально. </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- end how-we-work -->
+        <!-- start section-contacts -->
+        <section class="section-contacts section-contacts--type-2 section-padding">
+          <div class="section-contacts__in container">
+            <div class="section-contacts__header">
+              <h2 class="section-contacts__title h2-type2"> Обсудим сотрудничество? </h2>
+              <div class="section-contacts__text">Выберите менеджера и напишите в Telegram.</div>
+            </div>
+            <div class="section-contacts__grid">
+              <a class="section-contacts__item" href="#" aria-label="Арина">
+                <span class="section-contacts__item-image">
+                  <img loading="lazy" width="134" height="134" src="img/c-avatar-1.jpg" alt="">
+                </span>
+                <span class="section-contacts__item-container">
+                  <span class="section-contacts__item-row">
+                    <span class="section-contacts__item-name">Арина</span>
+                    <span class="section-contacts__item-role">Sales Team Lead</span>
+                  </span>
+                  <span class="section-contacts__item-icon">
+                    <span class="svg-icon svg-icon--arr-rt" aria-hidden="true">
+                      <svg class="svg-icon__link">
+                        <use xlink:href="#arr-rt"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+              </a>
+              <a class="section-contacts__item" href="#" aria-label="Ульяна">
+                <span class="section-contacts__item-image">
+                  <img loading="lazy" width="134" height="134" src="img/c-avatar-2.jpg" alt="">
+                </span>
+                <span class="section-contacts__item-container">
+                  <span class="section-contacts__item-row">
+                    <span class="section-contacts__item-name">Ульяна</span>
+                    <span class="section-contacts__item-role">Sales manager</span>
+                  </span>
+                  <span class="section-contacts__item-icon">
+                    <span class="svg-icon svg-icon--arr-rt" aria-hidden="true">
+                      <svg class="svg-icon__link">
+                        <use xlink:href="#arr-rt"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+              </a>
+              <a class="section-contacts__item" href="#" aria-label="Павел">
+                <span class="section-contacts__item-image">
+                  <img loading="lazy" width="134" height="134" src="img/c-avatar-3.jpg" alt="">
+                </span>
+                <span class="section-contacts__item-container">
+                  <span class="section-contacts__item-row">
+                    <span class="section-contacts__item-name">Павел</span>
+                    <span class="section-contacts__item-role">Sales manager</span>
+                  </span>
+                  <span class="section-contacts__item-icon">
+                    <span class="svg-icon svg-icon--arr-rt" aria-hidden="true">
+                      <svg class="svg-icon__link">
+                        <use xlink:href="#arr-rt"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- end section-contacts -->
       </main>
     </div>
     <!-- end content -->

@@ -1,0 +1,44 @@
+<!-- start formats-and-prices -->
+<section block="formats-and-prices" data-anchor-id="formats">
+    <div elem="in" class="container">
+        <h2 elem="title" class="h2-type3">Форматы и цены</h2>
+        <div elem="grid">
+            {% for item in formats %}
+            <div elem="item" {% if item.url %}data-url="{{item.url}}" data-url-hash="{{ item.url | replace('.html', '') }}"{% endif %}>
+                <div elem="item-image">
+                    <div elem="item-badge">{{item.badge}}</div>
+                    <img loading="lazy" src="{{item.img}}" alt="">
+                </div>
+                <div elem="item-container">
+                    <h3 elem="item-name">{{item.name}}</h3>
+                    <div elem="item-text">{{item.text}}</div>
+                    <div elem="item-footer">
+                        <div elem="item-price">{{item.price}}</div>
+                        <div elem="item-icon"></div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <div elem="feedback">
+                <div elem="feedback-label">
+                    индивидуальное решение
+                </div>
+                <div elem="feedback-title" class="h2">
+                    Не нашли <br> подходящий формат?
+                </div>
+                <div elem="feedback-text">
+                    Напишите нашим менеджерам, и мы подберем решение для ваших задач.
+                </div>
+                <div elem="feedback-buttons">
+                    <a block="site-button" aria-label="Связаться с менеджером" title="Связаться с менеджером">
+                        Связаться с менеджером
+                    </a>
+                    <a block="site-button" mods="ghost" aria-label="Скачать медиакит" title="Скачать медиакит">
+                        Скачать медиакит
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end formats-and-prices -->

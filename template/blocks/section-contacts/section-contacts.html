@@ -1,7 +1,9 @@
 <!-- start section-contacts -->
-<section block="section-contacts" class="section-padding">
+<section block="section-contacts" mods="{{sectionContactsMods}}" class="section-padding">
     <div elem="in" class="container">
+        {% if sectionIndex %}
         {% include "blocks/section-index/section-index.html" %}
+        {% endif %}
         <div elem="header">
             <h2 elem="title" class="h2-type2">
                 Обсудим
@@ -12,7 +14,7 @@
         <div elem="grid">
             <a elem="item" href="#" aria-label="Арина">
                 <span elem="item-image">
-                    <img loading="lazy" src="img/c-avatar-1.png" alt="">
+                    <img loading="lazy" src="img/c-avatar-1.jpg" alt="">
                 </span>
                 <span elem="item-container">
                     <span elem="item-row">
@@ -26,7 +28,7 @@
             </a>
             <a elem="item" href="#" aria-label="Ульяна">
                 <span elem="item-image">
-                    <img loading="lazy" src="img/c-avatar-2.png" alt="">
+                    <img loading="lazy" src="img/c-avatar-2.jpg" alt="">
                 </span>
                 <span elem="item-container">
                     <span elem="item-row">
@@ -40,7 +42,7 @@
             </a>
             <a elem="item" href="#" aria-label="Павел">
                 <span elem="item-image">
-                    <img loading="lazy" src="img/c-avatar-3.png" alt="">
+                    <img loading="lazy" src="img/c-avatar-3.jpg" alt="">
                 </span>
                 <span elem="item-container">
                     <span elem="item-row">

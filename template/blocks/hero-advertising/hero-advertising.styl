@@ -140,6 +140,16 @@
         @media (min-width: $mq.md)
             margin-top -10%
 
+.hero-advertising
+    &--alignment-top
+        @media (min-width: $mq.md)
+            max-height none
+            height auto
+        @media (min-width: $mq.lg)
+            min-height 0
+            align-items flex-start
+
+
 @keyframes float-vertical {
   0%, 100% {
     transform: translateY(0);

@@ -1,0 +1,129 @@
+.reading-us
+    padding-top lf(52px, 88px)
+    padding-bottom lf(52px, 88px)
+
+    &__header
+        margin-bottom lf(44.5px, 74px)
+
+    &__title
+        margin-bottom lf(24px, all)
+        line-height lf(34px, 58.8px)
+
+    &__text
+        font-size lf(17px, all)
+        line-height lf(22.5px, all)
+
+    .tabs-titles
+        margin-bottom lf(20px, 32px)
+
+        &__items
+            justify-content space-between
+
+        &__item
+            text-transform none
+            margin-right lf(24px, 32px)
+            font-size lf(14, 15)
+            line-height lf(20px)
+            color var(--neutral-600)
+            &.is-active
+                color var(--neutral-900)
+
+    &__body
+        display none
+        &.is-active
+            display block
+
+    &__grid
+        display grid
+        grid-template-columns repeat(2, 1fr)
+        gap lf(20px, 32px) lf(16px, 24px)
+        &.s-col-3
+            gap lf(32px, all) lf(16px, 24px)
+            grid-template-columns repeat(3, 1fr)
+            font-family "Montserrat"
+            & ^[0]
+                &__item
+                    padding-bottom lf(16px, 29px)
+                    &-text
+                        font-size lf(11, 14)
+                        line-height lf(16px, 20px)
+                    &:after
+                        right lf(29px, 70px)
+
+    &__item
+        position relative
+        padding-bottom lf(12px, 28px)
+
+        &:after
+            content ''
+            position absolute
+            left 0
+            right 0
+            bottom 0
+            height 1px
+            background var(--light-grey)
+
+        &-number
+            margin-bottom lf(8px, 8px)
+            font-size lf(30, 60)
+            font-weight 500
+            line-height 1
+            letter-spacing -1%
+            color var(--neutral-900)
+
+        &-title
+            font-size lf(20, 28)
+            line-height lf(32px, 33.6px)
+            margin-bottom lf(4px, 12px)
+            font-weight 500
+
+        &-text
+            font-size lf(14, 16)
+            line-height lf(20px, 24px)
+            br
+                display none
+
+    &__button
+        margin-top lf(36px, 60px)
+        .site-button
+            width 100%
+
+    @media (min-width: $mq.md)
+        .tabs-titles
+            &__items
+                justify-content flex-start
+
+        &__item
+            &-text
+                br
+                    display block
+
+        &__button
+            text-align center
+            .site-button
+                width auto
+
+
+    @media (min-width: $mq.lg)
+
+        &__header
+            display flex
+            align-items flex-start
+
+        &__title
+            flex none
+            margin-bottom 0
+
+        &__text
+            margin-left auto
+            max-width lf(524px, 526px)
+
+
+        &__grid
+            grid-template-columns repeat(3, 1fr)
+
+    @media (min-width: $mq.xl)
+        &__grid
+            &.xl-col-4
+                grid-template-columns repeat(4, 1fr)
+

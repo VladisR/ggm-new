@@ -5,6 +5,9 @@ const headerInBlock = document.querySelector('.header__in');
 const heroes = document.querySelectorAll('.hero, .hero-pricing');
 
 if (header) {
+  // Проверяем один раз при инициализации, был ли класс изначально у body
+  const hasStartGhost = document.body.classList.contains('header-start-ghost');
+
   const update = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 0);
 
@@ -16,6 +19,10 @@ if (header) {
       });
 
       header.classList.toggle('is-hero-passed', isAnyHeroPassed);
+
+      if (hasStartGhost) {
+        document.body.classList.toggle('header-start-ghost', !isAnyHeroPassed);
+      }
     }
   };
 
@@ -24,6 +31,8 @@ if (header) {
   window.addEventListener('load', update); // после восстановления скролла и загрузки картинок
   update(); // на случай, если скрипт выполняется уже после load
 }
+
+
 
 
 document.querySelectorAll('.js-search-toggle').forEach(toggle => {

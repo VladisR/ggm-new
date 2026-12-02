@@ -508,6 +508,9 @@ const headerInBlock = document.querySelector('.header__in');
 const heroes = document.querySelectorAll('.hero, .hero-pricing');
 
 if (header) {
+  // Проверяем один раз при инициализации, был ли класс изначально у body
+  const hasStartGhost = document.body.classList.contains('header-start-ghost');
+
   const update = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 0);
 
@@ -519,6 +522,10 @@ if (header) {
       });
 
       header.classList.toggle('is-hero-passed', isAnyHeroPassed);
+
+      if (hasStartGhost) {
+        document.body.classList.toggle('header-start-ghost', !isAnyHeroPassed);
+      }
     }
   };
 
@@ -527,6 +534,8 @@ if (header) {
   window.addEventListener('load', update); // после восстановления скролла и загрузки картинок
   update(); // на случай, если скрипт выполняется уже после load
 }
+
+
 
 
 document.querySelectorAll('.js-search-toggle').forEach(toggle => {
@@ -718,42 +727,114 @@ if (aiSearch) {
 
 // anchors.js
 document.addEventListener('DOMContentLoaded', () => {
-    const anchorLinks = document.querySelectorAll('.js-anchor');
+    // Выбираем все ссылки с # или с data-anchor-target
+    const anchorLinks = document.querySelectorAll('a[href^="#"], [data-anchor-target]');
     const headerIn = document.querySelector('.header__in');
-    const sections = document.querySelectorAll('[data-anchor-id]');
+    // Собираем секции, у которых есть id или data-anchor-id
+    const sections = document.querySelectorAll('[id], [data-anchor-id]');
+
+    // Вспомогательная функция: достаёт целевой ключ (приоритет у href)
+    const getTargetKey = (link) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#') && href.length > 1) {
+            return href.slice(1); // убираем '#'
+        }
+        return link.getAttribute('data-anchor-target');
+    };
+
+    // Вспомогательная функция: ищет блок по ключу (сначала по id, затем по data-anchor-id)
+    const findTargetSection = (key) => {
+        if (!key) return null;
+        // CSS.escape защищает от ошибок, если в id есть спецсимволы или цифры в начале
+        const safeKey = CSS.escape(key);
+        return document.querySelector(`#${safeKey}`) || document.querySelector(`[data-anchor-id="${safeKey}"]`);
+    };
+
+    // Вспомогательная функция: плавный скролл до элемента
+    const scrollToSection = (targetElement) => {
+        if (!targetElement) return;
+        const headerHeight = headerIn ? headerIn.offsetHeight : 0;
+        const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+        const offsetPosition = elementPosition - headerHeight;
+
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+        });
+    };
+
+    // Вспомогательная функция: переключение активного класса у ссылок
+    const setActiveLink = (activeKey) => {
+        anchorLinks.forEach(link => {
+            const linkKey = getTargetKey(link);
+            link.classList.toggle('is-active', linkKey === activeKey);
+        });
+    };
 
     // 1. КЛИК ПО ССЫЛКЕ ЯКОРЯ
     anchorLinks.forEach(link => {
         link.addEventListener('click', (event) => {
-            event.preventDefault();
+            const targetKey = getTargetKey(link);
+            if (!targetKey) return; // Если это просто заглушка href="#" без data-атрибута — игнорируем
 
-            // Убираем со всех активный класс и ставим на текущую
-            anchorLinks.forEach(l => l.classList.remove('is-active'));
-            link.classList.add('is-active');
-
-            const targetId = link.getAttribute('data-anchor-target');
-            const targetElement = document.querySelector(`[data-anchor-id="${targetId}"]`);
+            const targetElement = findTargetSection(targetKey);
 
             if (targetElement) {
-                const headerHeight = headerIn ? headerIn.offsetHeight : 0;
-                const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
-                const offsetPosition = elementPosition - headerHeight - 50;
+                event.preventDefault();
+                setActiveLink(targetKey);
+                scrollToSection(targetElement);
 
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
+                // Добавляем хеш в адресную строку без резкого прыжка страницы
+                if (window.location.hash !== `#${targetKey}`) {
+                    history.pushState(null, '', `#${targetKey}`);
+                }
             }
         });
     });
 
-    // 2. ОТСЛЕЖИВАНИЕ СКРОЛЛА (SCROLL SPY)
+    // 2. ОБРАБОТКА КНОПОК «НАЗАД / ВПЕРЁД» В БРАУЗЕРЕ
+    window.addEventListener('popstate', () => {
+        const hashKey = window.location.hash.slice(1);
+
+        if (hashKey) {
+            const targetElement = findTargetSection(hashKey);
+            if (targetElement) {
+                setActiveLink(hashKey);
+                scrollToSection(targetElement);
+            }
+        } else {
+            // Если вернулись в самое начало (хеш очистился) — скроллим наверх
+            setActiveLink(null);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    // 3. ПЕРЕХОД ПО ПРЯМОЙ ССЫЛКЕ С ХЕШЕМ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+    if (window.location.hash) {
+        const initialKey = window.location.hash.slice(1);
+        const initialTarget = findTargetSection(initialKey);
+        if (initialTarget) {
+            // Небольшая задержка, чтобы браузер успел отрендерить высоту шапки и шрифты
+            setTimeout(() => {
+                setActiveLink(initialKey);
+                scrollToSection(initialTarget);
+            }, 100);
+        }
+    }
+
+    // 4. ОТСЛЕЖИВАНИЕ СКРОЛЛА (SCROLL SPY)
     if (sections.length > 0 && anchorLinks.length > 0) {
         const headerHeight = headerIn ? headerIn.offsetHeight : 0;
 
+        // Фильтруем только те секции, на которые реально ведут наши ссылки (чтобы не цеплять лишние id на странице)
+        const validKeys = new Set(Array.from(anchorLinks).map(getTargetKey).filter(Boolean));
+        const trackedSections = Array.from(sections).filter(sec => {
+            const secKey = sec.id || sec.getAttribute('data-anchor-id');
+            return validKeys.has(secKey);
+        });
+
         const observerOptions = {
             root: null,
-            // Смещаем зону срабатывания сверху на высоту шапки + отступ, чтобы блок активировался, когда он подходит к верху экрана
             rootMargin: `-${headerHeight + 80}px 0px -40% 0px`,
             threshold: 0
         };
@@ -761,25 +842,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const observerCallback = (entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const targetId = entry.target.getAttribute('data-anchor-id');
-
-                    // Обновляем класс is-active для пунктов меню
-                    anchorLinks.forEach(link => {
-                        const linkTarget = link.getAttribute('data-anchor-target');
-                        if (linkTarget === targetId) {
-                            link.classList.add('is-active');
-                        } else {
-                            link.classList.remove('is-active');
-                        }
-                    });
+                    const secKey = entry.target.id || entry.target.getAttribute('data-anchor-id');
+                    setActiveLink(secKey);
                 }
             });
         };
 
         const observer = new IntersectionObserver(observerCallback, observerOptions);
-        sections.forEach(section => observer.observe(section));
+        trackedSections.forEach(section => observer.observe(section));
     }
 });
+
 
 // base-slider.js
 document.addEventListener('DOMContentLoaded', () => {
@@ -1922,6 +1995,30 @@ document.addEventListener('DOMContentLoaded', () => {
   // Первичная проверка при загрузке
   checkFormValidity();
 });
+
+// // format-description.js
+(() => {
+    const PRICE_TAB_SELECTOR = '[data-tab-price], [data-tab-desc]';
+
+    document.addEventListener('click', (evt) => {
+        const tab = evt.target.closest(PRICE_TAB_SELECTOR);
+        if (!tab) return;
+
+        const popup = tab.closest('.site-popup');
+        if (!popup) return;
+
+        const priceEl = popup.querySelector('.js-price');
+        const descEl = popup.querySelector('.js-price-desc');
+
+        if (priceEl && tab.hasAttribute('data-tab-price')) {
+            priceEl.textContent = tab.dataset.tabPrice;
+        }
+
+        if (descEl && tab.hasAttribute('data-tab-desc')) {
+            descEl.textContent = tab.dataset.tabDesc;
+        }
+    });
+})();
 
 // gallery.js
 document.addEventListener('DOMContentLoaded', () => {
@@ -3095,6 +3192,224 @@ window.addEventListener('resize', () => {
   requestAnimationFrame(updateTextClamp);
 });
 
+// site-popup.js
+(() => {
+    const TRIGGER_SELECTOR = '[data-url]';
+    const ANIMATION_DURATION = 500;
+
+    const POPUP_TEMPLATE = `
+        <div class="site-popup">
+            <div class="site-popup__preloader"></div>
+            <div class="site-popup__container">
+                <div class="site-popup__header">
+                    <div class="site-popup__name">G GATE MEDIA</div>
+                    <button class="site-popup__close" type="button" aria-label="Закрыть">
+                        <span class="svg-icon svg-icon--cross" aria-hidden="true">
+                            <svg class="svg-icon__link">
+                                <use xlink:href="#cross"></use>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <div class="site-popup__content js-popup-content"></div>
+                <div class="site-popup__footer">
+                    <div class="site-popup__footer-content">
+                        <div class="site-popup__price js-price"></div>
+                        <div class="site-popup__desc js-price-desc"></div>
+                    </div>
+                    <a class="site-button" href="#" title="Связаться с менеджером" aria-label="Связаться с менеджером">
+                        Связаться <span class="hide-mobile">с менеджером</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    `;
+
+    let popup = null;
+    let isClosing = false;
+    let preloaderTimer = null;
+    let currentHash = null; // хеш открытого попапа
+    let hashPushed = false; // true, если запись в истории добавили мы (можно закрыть через history.back())
+
+    function getHash() {
+        return decodeURIComponent(location.hash.slice(1));
+    }
+
+    function findTrigger(hash) {
+        return document.querySelector(`[data-url-hash="${CSS.escape(hash)}"]`);
+    }
+
+    async function loadContent(url) {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(`Не удалось загрузить ${url}: ${response.status}`);
+        }
+
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+
+        return doc.body.innerHTML;
+    }
+
+    // Подставляет цену и описание из data-атрибутов контента в футер попапа
+    function fillPrice(popupEl, contentEl) {
+        const priceSource = contentEl.querySelector('[data-format-price]');
+        const descSource = contentEl.querySelector('[data-format-price-desc]');
+
+        const priceEl = popupEl.querySelector('.js-price');
+        const descEl = popupEl.querySelector('.js-price-desc');
+
+        priceEl.textContent = priceSource ? priceSource.dataset.formatPrice : '';
+        descEl.textContent = descSource ? descSource.dataset.formatPriceDesc : '';
+    }
+
+    function onKeydown(e) {
+        if (e.key === 'Escape') requestClose();
+    }
+
+    // Закрытие по действию пользователя (крестик, подложка, Escape)
+    function requestClose() {
+        if (!popup || isClosing) return;
+
+        if (currentHash && getHash() === currentHash) {
+            if (hashPushed) {
+                // вернёмся на предыдущую запись, попап закроет popstate
+                history.back();
+                return;
+            }
+
+            // попап открыт по прямой ссылке — предыдущей записи нашей нет, просто убираем хеш
+            history.replaceState(null, '', location.pathname + location.search);
+        }
+
+        closePopup();
+    }
+
+    // Закрытие с анимацией, историю не трогает
+    function closePopup() {
+        if (!popup || isClosing) return;
+
+        isClosing = true;
+        const closingPopup = popup;
+
+        clearTimeout(preloaderTimer);
+        document.removeEventListener('keydown', onKeydown);
+
+        // 1. is-loaded -> анимация
+        closingPopup.classList.remove('is-loaded');
+
+        setTimeout(() => {
+            // 2. is-add -> анимация
+            closingPopup.classList.remove('is-add');
+
+            setTimeout(() => {
+                // 3. удаляем попап
+                closingPopup.remove();
+                popup = null;
+                currentHash = null;
+                hashPushed = false;
+                isClosing = false;
+                ScrollLock.enable();
+            }, ANIMATION_DURATION);
+        }, ANIMATION_DURATION);
+    }
+
+    async function openPopup(url, hash = null, pushed = false) {
+        if (popup) return;
+
+        currentHash = hash;
+        hashPushed = pushed;
+
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = POPUP_TEMPLATE.trim();
+        const currentPopup = wrapper.firstElementChild;
+        popup = currentPopup;
+
+        popup.addEventListener('click', (e) => {
+            const isOverlay = e.target === currentPopup;
+            const isCloseButton = e.target.closest('.site-popup__close');
+
+            if (isOverlay || isCloseButton) requestClose();
+        });
+
+        document.body.append(popup);
+        popup.offsetWidth; // reflow, чтобы transition после is-add отработал
+        popup.classList.add('is-add');
+
+        ScrollLock.disable();
+        document.addEventListener('keydown', onKeydown);
+
+        const contentEl = popup.querySelector('.js-popup-content');
+
+        try {
+            const content = await loadContent(url);
+
+            // попап могли закрыть, пока шла загрузка
+            if (popup !== currentPopup || isClosing) return;
+
+            contentEl.innerHTML = content;
+            fillPrice(currentPopup, contentEl);
+            initPopupSliders();
+
+            currentPopup.classList.add('is-loaded');
+
+            // после анимации скрытия удаляем прелоадер
+            preloaderTimer = setTimeout(() => {
+                currentPopup.querySelector('.site-popup__preloader')?.remove();
+            }, ANIMATION_DURATION);
+        } catch (error) {
+            console.error(error);
+            requestClose();
+        }
+    }
+
+    // Синхронизация попапа с хешем (назад/вперёд в браузере, жест назад на мобиле)
+    function syncWithHash() {
+        const hash = getHash();
+
+        if (!hash) {
+            closePopup();
+            return;
+        }
+
+        if (popup) return;
+
+        const trigger = findTrigger(hash);
+        if (!trigger) return;
+
+        openPopup(trigger.dataset.url, hash, true);
+    }
+
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest(TRIGGER_SELECTOR);
+        if (!trigger) return;
+
+        e.preventDefault();
+
+        const hash = trigger.dataset.urlHash || null;
+        let pushed = false;
+
+        if (hash && getHash() !== hash) {
+            history.pushState(null, '', `#${encodeURIComponent(hash)}`);
+            pushed = true;
+        }
+
+        openPopup(trigger.dataset.url, hash, pushed);
+    });
+
+    window.addEventListener('popstate', syncWithHash);
+
+    // Открытие по прямой ссылке с хешем
+    const initialHash = getHash();
+
+    if (initialHash) {
+        const trigger = findTrigger(initialHash);
+
+        if (trigger) openPopup(trigger.dataset.url, initialHash, false);
+    }
+})();
+
 // site-video.js
 ;(() => {
   const links = document.querySelectorAll('.site-video__container');
@@ -3196,8 +3511,28 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// slider-in-popup.js
+function initPopupSliders() {
+  document.querySelectorAll('.js-slider-in-popup').forEach((slider) => {
+    if (!slider.swiper) {
+      new Swiper(slider, {
+        slidesPerView: 'auto',
+        spaceBetween: 20,
+        observer: true,
+        observeParents: true,
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+      });
+    }
+  });
+}
+
 // tabs-titles.js
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
+    const TAB_SELECTOR = '[data-tab-target]';
+
     function getLCA(a, b) {
         const set = new Set();
         for (let n = a; n; n = n.parentElement) set.add(n);
@@ -3205,43 +3540,55 @@ document.addEventListener('DOMContentLoaded', () => {
         return document.body;
     }
 
-    document.querySelectorAll('[data-tab-target]').forEach(tab => {
-        tab.addEventListener('click', (evt) => {
-            evt.preventDefault();
+    // Ищем панель от кнопки вверх: ближайший контейнер, в котором она есть
+    function getPanel(tab) {
+        const selector = `[data-tab-id="${CSS.escape(tab.getAttribute('data-tab-target'))}"]`;
 
-            const targetId = tab.getAttribute('data-tab-target');
-            const targetPanel = document.querySelector(`[data-tab-id="${targetId}"]`);
-            if (!targetPanel) return;
+        for (let n = tab.parentElement; n; n = n.parentElement) {
+            const panel = n.querySelector(selector);
+            if (panel) return panel;
+        }
 
-            // Scope = ближайший общий предок кнопки и её панели
-            const scope = getLCA(tab, targetPanel);
+        return null;
+    }
 
-            // Сиблинги — только те кнопки, чей LCA со своей панелью совпадает с scope
-            const siblingTabs = [...document.querySelectorAll('[data-tab-target]')].filter(t => {
-                const p = document.querySelector(`[data-tab-id="${t.getAttribute('data-tab-target')}"]`);
-                return p && getLCA(t, p) === scope;
+    document.addEventListener('click', (evt) => {
+        const tab = evt.target.closest(TAB_SELECTOR);
+        if (!tab) return;
+
+        evt.preventDefault();
+
+        const targetPanel = getPanel(tab);
+        if (!targetPanel) return;
+
+        // Scope = ближайший общий предок кнопки и её панели
+        const scope = getLCA(tab, targetPanel);
+
+        // Сиблинги — только кнопки внутри scope, чья панель тоже в этом scope
+        const siblingTabs = [...scope.querySelectorAll(TAB_SELECTOR)].filter(t => {
+            const p = getPanel(t);
+            return p && getLCA(t, p) === scope;
+        });
+
+        siblingTabs.forEach(t => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+
+        siblingTabs
+            .map(getPanel)
+            .filter(Boolean)
+            .forEach(panel => {
+                panel.style.display = 'none';
+                panel.style.opacity = '0';
             });
 
-            siblingTabs.forEach(t => t.classList.remove('is-active'));
-            tab.classList.add('is-active');
-
-            siblingTabs
-                .map(t => document.querySelector(`[data-tab-id="${t.getAttribute('data-tab-target')}"]`))
-                .filter(Boolean)
-                .forEach(panel => {
-                    panel.style.display = 'none';
-                    panel.style.opacity = '0';
-                });
-
-            targetPanel.style.display = 'block';
-            targetPanel.style.transition = 'opacity 0.4s ease';
-            targetPanel.style.opacity = '0';
-            targetPanel.offsetHeight;
-            window.initMasonry('.js-mansory-grid', '.js-mansory-item');
-            targetPanel.style.opacity = '1';
-        });
+        targetPanel.style.display = 'block';
+        targetPanel.style.transition = 'opacity 0.4s ease';
+        targetPanel.style.opacity = '0';
+        targetPanel.offsetHeight; // reflow
+        window.initMasonry('.js-mansory-grid', '.js-mansory-item');
+        targetPanel.style.opacity = '1';
     });
-});
+})();
 
 // atricles-filter.js
 document.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,52 @@
+{
+    "formats": [
+        {
+            "badge": "контент",
+            "img": "img/format-poster-1.jpg",
+            "name": "Спонсорская статья",
+            "text": "Публикация на сайте и анонсы в соцсетях.",
+            "price": "от $400",
+            "url": "format-content.html"
+        },
+        {
+            "badge": "Спецпроект",
+            "img": "img/format-poster-2.jpg",
+            "name": "Редакционный спецпроект",
+            "text": "Серия из четырёх статей с продвижением.",
+            "price": "По запросу",
+            "url": "format-special.html"
+        },
+        {
+            "badge": "НА САЙТЕ",
+            "img": "img/format-poster-3.jpg",
+            "name": "Баннерная реклама",
+            "text": "Баннеры, кнопки, pop-up и брендирование слайдера.",
+            "price": "По прайсу",
+            "url": "format-advertising.html"
+        },
+        {
+            "badge": "Соцсети",
+            "img": "img/format-poster-4.jpg",
+            "name": "Размещение в соцсетях",
+            "text": "Посты, карточки, сторис и нативные анонсы.",
+            "price": "По прайсу",
+            "url": ""
+        },
+        {
+            "badge": "Видео",
+            "img": "img/format-poster-5.jpg",
+            "name": "YouTube",
+            "text": "Интервью, B2B-подкасты <br> и спонсорские ролики.",
+            "price": "По запросу",
+            "url": ""
+        },
+        {
+            "badge": "Медийные лица",
+            "img": "img/format-poster-6.jpg",
+            "name": "Медийные лица",
+            "text": "Интеграции с Виталием и Александрой G GATE MEDIA.",
+            "price": "По запросу",
+            "url": ""
+        },
+    ]
+}

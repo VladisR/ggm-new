@@ -1,6 +1,6 @@
 ---
 pageTitle: Advertising Pricing
-bodyClasses: advertising has-hero
+bodyClasses: advertising header-start-ghost
 layout:
     header: true
     footer: true
@@ -16,6 +16,15 @@ layout:
 {% block content %}
 
 {% include "blocks/hero-pricing/hero-pricing.html" %}
+
+{% include "blocks/reading-us/reading-us.html" %}
+
+{% include "blocks/formats-and-prices/formats-and-prices.html" %}
+
+{% include "blocks/how-we-work/how-we-work.html" %}
+
+{% set sectionContactsMods = "type-2" %}
+{% include "blocks/section-contacts/section-contacts.html" %}
 
 {% endblock %}
 

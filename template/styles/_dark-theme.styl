@@ -1062,3 +1062,107 @@
     @media (min-width: $mq.lg)
         .section-reviews__content.swiper
             border-top-color var(--text-secondary)
+
+    .reading-us .tabs-titles__item
+        color #797F89
+        &:hover
+            color var(--neutral-25)
+        &.is-active
+            color var(--neutral-25)
+
+    .reading-us__item-number
+        color var(--neutral-25)
+
+    .formats-and-prices__item-text
+        color var(--text-secondary)
+
+    .formats-and-prices__item-price
+        color var(--neutral-25)
+
+    .formats-and-prices__item-icon
+        border-color var(--text-secondary)
+        &:before,
+        &:after
+            background var(--text-secondary)
+
+    .formats-and-prices__feedback-label
+        color var(--teal-300)
+
+    .formats-and-prices__feedback-text
+        color var(--text-secondary)
+
+    .formats-and-prices__feedback-buttons .site-button--ghost
+        color var(--teal-300)
+        &:hover
+            color var(--white)
+            border-color transparent
+
+    .how-we-work__item-title-button
+        color var(--neutral-25)
+
+    .how-we-work__item-title.is-active
+        border-top-color #797F89
+
+    .how-we-work__item-title-icon:after,
+    .how-we-work__item-title-icon:before
+        background var(--teal-300)
+
+    .how-we-work__item-body-in ul li
+        &:before
+            background var(--text-secondary)
+
+    .site-popup__container
+        background #111111
+
+    .site-popup__close
+        border-color #81858B
+        .svg-icon
+            fill var(--neutral-25)
+
+    .site-popup__price
+        color var(--neutral-25)
+
+    .site-popup__footer
+        background var(--navy-800)
+        border-top-color #222E37
+
+    .p-label
+        color var(--teal-300)
+
+    .slider-in-popup__card
+        border-color #222E37
+        background var(--navy-800)
+
+    .slider-in-popup .swiper-pagination .swiper-pagination-bullet
+        background var(--neutral-600)
+        opacity 1
+
+    .slider-in-popup .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active
+        background var(--text-secondary)
+        box-shadow 0 0 0 lf(1px, all) var(--text-secondary)
+
+    .format-description .tag-list__item
+        &:not(.is-active)
+            color var(--neutral-25)
+
+    .hero-pricing .breadcrumb
+        @media (min-width: $mq.lg)
+            ol li
+                &:before
+                    background #646464 !important
+                a
+                    color #646464 !important
+
+                &:last-child
+                    span
+                        color #000 !important
+    .hero-pricing__title
+        @media (min-width: $mq.lg)
+            color #000
+
+    .hero-pricing__text
+        @media (max-width: $mq.lg)
+            color var(--neutral-25)
+
+    .hero-pricing:before
+        background: linear-gradient(180.07deg, #091117 3.93%, rgba(9, 17, 23, 0) 99.93%);

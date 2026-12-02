@@ -1,0 +1,218 @@
+.formats-and-prices
+    background var(--surface3)
+    padding-top lf(52px, 89px)
+    padding-bottom lf(52px, 88px)
+
+    &__title
+        margin-bottom lf(32px, 49px)
+
+    &__item
+        display flex
+        margin-bottom lf(28px, all)
+        cursor pointer
+        &:last-child
+            margin-bottom 0
+
+        &:hover
+            & ^[0]
+                &__item-image
+                    img
+                        transform scale(1.02)
+
+
+        &-image
+            flex none
+            margin-right lf(12px, all)
+            width lf(119px, all)
+            position relative
+            overflow hidden
+            img
+                transition 0.25s transform
+                display block
+
+        &-badge
+            position absolute
+            left lf(4px, 12px)
+            top lf(4px, 12px)
+            padding lf(4px, 8px) lf(5px, 10px)
+            font-weight 700
+            font-size lf(7, 9)
+            line-height 1
+            z-index 1
+            letter-spacing -3%
+            border 1px solid #D9DDDF
+            color var(--dark)
+            background var(--white)
+            text-transform uppercase
+
+        &-container
+            width 100%
+            display flex
+            flex-direction column
+
+        &-name
+            font-size lf(15, 17)
+            line-height lf(20px, 20.4px)
+            letter-spacing lf(0, -0.76px)
+            margin-top 0
+            margin-bottom lf(2px, 6px)
+            color var(--neutral-900)
+
+        &-text
+            font-size lf(11, all)
+            line-height lf(16px, all)
+            color var(--neutral-800)
+            margin-bottom lf(8px, 20px)
+            &:last-child
+                margin-bottom 0
+
+        &-footer
+            display flex
+            align-items center
+            justify-content space-between
+            padding-top lf(12px, 16px)
+            margin-top auto
+            border-top 1px solid var(--light-grey)
+
+        &-price
+            font-size lf(14, 18)
+            line-height lf(20px, 18px)
+            font-weight 500
+            color var(--neutral-900)
+
+            @media (min-width: $mq.md)
+                letter-spacing lf(-0.9px, all)
+
+        &-icon
+            width lf(16px, 25px)
+            height lf(16px, 25px)
+            border 1px solid var(--neutral-800)
+            border-radius 100%
+            background none
+            position relative
+            &:before,
+            &:after
+                content ''
+                position absolute
+                left 50%
+                top 50%
+                transform translate(-50%, -50%)
+                background var(--neutral-800)
+
+            &:before
+                width 65%
+                height 1px
+            &:after
+                height 65%
+                width 1px
+
+    &__feedback
+        margin-top lf(40px, all)
+        text-align center
+        padding-top lf(16px, all)
+        position relative
+        &:before
+            content ''
+            position absolute
+            left 50%
+            top 0
+            margin-left lf(-28px, all)
+            width lf(56px, all)
+            height 1px
+            background var(--light-grey)
+
+        &-label
+            margin-bottom lf(4px, 8px)
+            font-size lf(10, all)
+            text-transform uppercase
+            font-weight 700
+            color var(--teal-400)
+            letter-spacing 1.7px
+            line-height 1
+
+        &-title
+            letter-spacing -0.5%
+            margin-bottom lf(12px, all)
+
+        &-text
+            font-size lf(16, 18)
+            line-height lf(24px, 28px)
+            font-weight 500
+            color var(--neutral-800)
+
+        &-buttons
+            margin-top lf(24px, all)
+            display flex
+            flex-direction column
+            gap lf(16px, 20px)
+            .site-button
+                width 100%
+                &--ghost
+                    color var(--teal-400)
+                    border-color currentColor
+                    &:hover
+                        background var(--teal-400)
+
+    @media (min-width: $mq.md)
+        &__grid
+            display grid
+            grid-template-columns repeat(2, 1fr)
+            gap lf(40px, 60px) lf(24px, all)
+
+        &__item
+            flex-direction column
+            margin-bottom 0
+
+            &-image
+                width auto
+                margin-right 0
+                margin-bottom lf(20px, all)
+                img
+                    width 100%
+
+            &-container
+                flex 1
+
+            &-text
+                br
+                    display block
+
+        &__feedback
+            margin-top 0
+            grid-column: span 2;
+            margin-left auto
+            margin-right auto
+            &-buttons
+                flex-direction row
+
+    @media (min-width: $mq.lg)
+        &__grid
+            grid-template-columns repeat(3, 1fr)
+
+        &__feedback
+            grid-column: span 3;
+
+        &__item
+            &-icon
+                &:before
+                    width 45%
+                &:after
+                    height 45%
+
+    @media (min-width: $mq.xl)
+        &__grid
+            grid-template-columns repeat(4, 1fr)
+
+        &__feedback
+            grid-column: span 2;
+            text-align left
+            padding 0 lf(20px, 70px)
+            &:before
+                display none
+
+            &-title
+                br
+                    display none
+            &-buttons
+                .site-button
+                    width auto

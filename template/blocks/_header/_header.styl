@@ -325,6 +325,8 @@
         display none
 
     @media (min-width: $mq.lg)
+        &__in
+            transition 0.5s background
         &__content
             padding-bottom 0
         &__burger
@@ -536,7 +538,7 @@
         .header
             &__in
                 border-color rgba(#fff, 0.3)
-                transition 0.5s background
+                // transition 0.5s background
                 &:before
                     opacity 0
                 &:after
@@ -580,3 +582,36 @@
                             color var(--teal-300)
                             .svg-icon
                                 fill var(--teal-300)
+
+.header-start-ghost
+    .header
+        @media (min-width: $mq.lg)
+            &__in
+                background none
+                border-bottom-color #4F4F4F
+
+            .site-logo
+                svg
+                    path
+                        fill #000
+
+            &__menu
+                > ul > li:not(.current-category-parent):not(.current-menu-item):not(:hover)
+
+                        > a
+                            color #000
+                        .svg-icon
+                            fill #000
+
+            .h-button
+                &:not(:hover)
+                    .svg-icon
+                        fill #000
+
+            .header__lang-button
+                color #000 !important
+                .svg-icon
+                    fill #000 !important
+
+                &:hover
+                    color #000 !important
