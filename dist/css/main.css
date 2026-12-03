@@ -3619,7 +3619,7 @@ blockquote .author-badge__name,
   padding:min(0.5089vw, max(2px, 0.1389vw), 3.56px) min(1.5267vw, max(6px, 0.4167vw), 10.67px);
   color:var(--white);
   z-index:1;
-  border-radius:100%;
+  border-radius:min(2.0356vw, max(6.5px + 0.382vw, 0.8333vw), 21.33px);
   font-size:min(2.5445vw, max(0.625rem, 0.6944vw), 1.1113rem);
   font-weight:400;
   line-height:min(4.0712vw, max(16px, 1.1111vw), 28.44px);
