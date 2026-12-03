@@ -107,14 +107,31 @@
             width 48.83%
             flex none
             margin-left auto
-            &:before
-                position absolute
-                left 0
-                top 0
-                bottom 0
-                width 107px
-                content ''
-                background: linear-gradient(270deg, rgba(14, 25, 35, 0) 0%, #101B26 100%);
+            &:before,
+            &:after
+                display none
+            // &:before
+            //     position absolute
+            //     left 0
+            //     top 0
+            //     bottom 0
+            //     width lf(107px, 156px)
+            //     content ''
+            //     background: linear-gradient(270deg, rgba(14, 25, 35, 0) 0%, #101B26 100%);
+
+            // &:after
+            //     height lf(107px, 156px)
+
+            img
+                -webkit-mask-image:
+                    linear-gradient(to right, transparent 0, #000 lf(107px, 156px)),
+                    linear-gradient(to top, transparent 0, #000 lf(107px, 156px));
+                -webkit-mask-composite: source-in;
+
+                mask-image:
+                    linear-gradient(to right, transparent 0, #000 lf(107px, 156px)),
+                    linear-gradient(to top, transparent 0, #000 lf(107px, 156px));
+                mask-composite: intersect;
 
     @media (min-width: $mq.xl)
         &__buttons

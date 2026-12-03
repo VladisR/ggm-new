@@ -1,7 +1,7 @@
 {% macro list(items) %}
 <!-- start event-card2 -->
 {% for item in items %}
-<a block="event-card2" href="#" mods="{{item.mods}}" title="{{item.title}}" aria-label="{{item.title}}">
+<a block="event-card2" class="{{eventCard2Class}}" href="#" mods="{{item.mods}}" title="{{item.title}}" aria-label="{{item.title}}">
     <span elem="image">
         <span elem="image-in">
             <img loading="lazy" src="{{item.image}}" alt="">

@@ -1,6 +1,6 @@
 <!-- start event-card -->
 {% for item in calendarEvents %}
-<a block="event-card" class="swiper-slide" href="#" aria-label="{{item.name}}" title="{{item.name}}">
+<a block="event-card" mods="{{item.mods}}" class="swiper-slide" href="#" aria-label="{{item.name}}" title="{{item.name}}">
     <span elem="name">{{item.name}}</span>
     <span elem="date">{{item.date}}</span>
     <span elem="items">
@@ -11,6 +11,9 @@
     </span>
     <span elem="image">
         <img loading="lazy" src="{{item.img}}" alt="">
+        {% if item.important %}
+        <span elem="badge">Важное событие</span>
+        {% endif %}
     </span>
 </a>
 {% endfor %}

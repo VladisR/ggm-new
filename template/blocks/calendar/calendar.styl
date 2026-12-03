@@ -117,7 +117,6 @@
             & ^[0]
                 &__day-date
                     background var(--teal-400)
-                    border-radius 10px
                     color var(--white)
 
 
@@ -133,7 +132,11 @@
         &-date
             color var(--neutral-900)
             font-size lf(24, all)
-            line-height lf(36px, 40px)
+            height lf(40px, all)
+            border-radius 100%
+            line-height lf(40px, all)
+            &:hover
+                background var(--surface3)
 
         &-icons
             display flex

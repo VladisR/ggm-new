@@ -1,12 +1,14 @@
 .event-card
     padding lf(16px, all)
     background var(--surface3)
-    display block
     text-decoration none
     color var(--neutral-900)
 
     &.swiper-slide
         width lf(332px, all)
+        display flex
+        height auto
+        flex-direction column
         margin-right lf(16px, all)
         transition-property: transform, background;
 
@@ -33,10 +35,24 @@
         font-weight 500
 
     &__image
-        margin-top lf(8px, all)
+        margin-bottom lf(8px, all)
+        order -1
+        position relative
         img
             width 100%
             display block
+
+    &__badge
+        position absolute
+        right lf(3.33px, all)
+        bottom lf(4.61px, all)
+        padding lf(2px, all) lf(6px, all)
+        color var(--white)
+        z-index 1
+        border-radius 100%
+        font-size lf(10, all)
+        font-weight 400
+        line-height lf(16px, all)
 
     &__items
         display flex
@@ -63,10 +79,59 @@
                         width lf(4px, all)
                         height lf(4px, all)
                         border-radius 100%
-                        background var(--neutral-400)
+                        background var(--surface2)
 
     @media (min-width: $mq.lg)
         &.swiper-slide
             width 32.2%
             &:last-child
                 margin-right 0
+
+
+.event-card
+    &--conference
+        background rgba(#2C8C90, 0.2)
+        &:hover
+            background rgba(#2C8C90, 0.3)
+    &--summit
+        background rgba(#227DCA, 0.2)
+        &:hover
+            background rgba(#227DCA, 0.3)
+        & ^[0]
+            &__badge
+                background #227DCA
+    &--meetup
+        background rgba(#C43EA6, 0.2)
+        &:hover
+            background rgba(#C43EA6, 0.3)
+        & ^[0]
+            &__badge
+                background #C43EA6
+    &--expo
+        background rgba(#E78F27, 0.2)
+        &:hover
+            background rgba(#E78F27, 0.3)
+        & ^[0]
+            &__badge
+                background #E78F27
+    &--affiliate
+        background rgba(#9F72E3, 0.2)
+        &:hover
+            background rgba(#9F72E3, 0.3)
+        & ^[0]
+            &__badge
+                background #9F72E3
+    &--webinar
+        background rgba(#309E3A, 0.2)
+        &:hover
+            background rgba(#309E3A, 0.3)
+        & ^[0]
+            &__badge
+                background #309E3A
+    &--other
+        background rgba(#6A787C, 0.2)
+        &:hover
+            background rgba(#6A787C, 0.3)
+        & ^[0]
+            &__badge
+                background #6A787C

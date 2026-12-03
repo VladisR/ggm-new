@@ -362,6 +362,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     bindPageScroll(calendarSlider, '.swiper-button-prev', '.swiper-button-next');
 
+    const resetButton = document.querySelector('.events-calendar__reset');
+
+    // Показ/скрытие блока сброса
+    const toggleResetVisibility = (isVisible) => {
+        if (!resetButton) return;
+        resetButton.classList.toggle('is-visible', isVisible);
+    };
+
     // Клик по дню
     sliderContainer.addEventListener('click', (event) => {
         const clickedDay = event.target.closest('.calendar__day');
@@ -369,17 +377,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const allCheckedDays = document.querySelectorAll('.calendar__day.is-checked');
             allCheckedDays.forEach(day => day.classList.remove('is-checked'));
             clickedDay.classList.add('is-checked');
+            toggleResetVisibility(true);
             const selectedDate = clickedDay.getAttribute('data-date');
             console.log('Выбрана дата:', selectedDate);
         }
     });
 
     // Сброс выбора
-    const resetButton = document.querySelector('.events-calendar__reset');
     if (resetButton) {
         resetButton.addEventListener('click', () => {
             const allCheckedDays = document.querySelectorAll('.calendar__day.is-checked');
             allCheckedDays.forEach(day => day.classList.remove('is-checked'));
+            toggleResetVisibility(false);
             console.log('Выбор даты сброшен');
         });
     }

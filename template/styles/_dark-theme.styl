@@ -917,7 +917,7 @@
     //         background var(--teal-300)
 
     .ev-cal-wr
-        background #0C171F
+        background rgba(#0C171F, 0.8)
         @media (min-width: $mq.xl)
             background none
 
@@ -956,6 +956,10 @@
         &:hover
             background var(--teal-300)
             color var(--white)
+
+    .ev-cal-wr .site-button:disabled
+        border-color: var(--chart-borders);
+        background: var(--chart-borders);
 
     .calendar-simple__button .site-button,
     .calendar-simple__reset-date

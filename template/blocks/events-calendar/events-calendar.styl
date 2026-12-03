@@ -18,7 +18,6 @@
         padding-bottom lf(103px, 119px)
         position relative
 
-
     &__overtitle
         text-align center
         color var(--white)
@@ -86,30 +85,31 @@
         align-items center
 
     &__reset
+        cursor pointer
         display none
-        @media (min-width: $mq.sm)
-            cursor pointer
-            display inline-flex
-            align-items center
-            color var(--teal-500)
-            padding 0
-            margin-left lf(28px, all)
-            font-weight 500
-            font-size lf(14, all)
-            border 0
-            background none
-            &:hover
-                color var(--teal-400)
-                .svg-icon
-                    svg
-                        transform rotate(90deg)
+        align-items center
+        color var(--teal-500)
+        padding 0
+        margin-left lf(28px, all)
+        font-weight 500
+        font-size lf(14, all)
+        border 0
+        background none
+        &:hover
+            color var(--teal-400)
             .svg-icon
-                width lf(9.33px, all)
-                height lf(9.33px, all)
-                margin-left lf(9.34px, all)
-                margin-top lf(3px, all)
                 svg
-                    transition 0.25s transform
+                    transform rotate(90deg)
+        .svg-icon
+            width lf(9.33px, all)
+            height lf(9.33px, all)
+            margin-left lf(9.34px, all)
+            margin-top lf(3px, all)
+            svg
+                transition 0.25s transform
+
+        &.is-visible
+            display inline-flex
 
     &__controls
         display none

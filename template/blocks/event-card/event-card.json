@@ -3,27 +3,39 @@
         {
             "name": "AWSummit Ibiza",
             "date": "22–25 мая | Испания, Ибица ",
-            "img": "img/calendar-event-1.jpg"
+            "img": "img/calendar-event-1.jpg",
+            "mods": "conference",
         },
         {
             "name": "AWSummit Ibiza",
             "date": "22–25 мая | Испания, Ибица ",
-            "img": "img/calendar-event-2.jpg"
+            "img": "img/calendar-event-2.jpg",
+            "mods": "summit",
         },
         {
             "name": "AWSummit Ibiza",
             "date": "22–25 мая | Испания, Ибица ",
-            "img": "img/calendar-event-3.jpg"
+            "img": "img/calendar-event-3.jpg",
+            "mods": "meetup",
         },
         {
             "name": "AWSummit Ibiza",
             "date": "22–25 мая | Испания, Ибица ",
-            "img": "img/calendar-event-2.jpg"
+            "img": "img/calendar-event-2.jpg",
+            "mods": "expo",
         },
         {
             "name": "AWSummit Ibiza",
             "date": "22–25 мая | Испания, Ибица ",
-            "img": "img/calendar-event-3.jpg"
+            "img": "img/calendar-event-3.jpg",
+            "mods": "summit important",
+            "important": true,
+        },
+        {
+            "name": "AWSummit Ibiza",
+            "date": "22–25 мая | Испания, Ибица ",
+            "img": "img/calendar-event-3.jpg",
+            "mods": "affiliate",
         },
     ],
     "calendarEventsEng": [
