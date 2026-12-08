@@ -366,8 +366,8 @@ new SlideAccordion('.js-accordion-title', {
 
 
 
-new SlideAccordion('.section-tasks .js-accordion', {
-  itemSelector: '.section-tasks .js-accordion-item',
+new SlideAccordion('.section-tasks .js-accordion-title', {
+  itemSelector: '.section-tasks .js-accordion',
   bodySelector: '.section-tasks .js-accordion-body',
   duration:     350,
   activeClass:  'is-active',

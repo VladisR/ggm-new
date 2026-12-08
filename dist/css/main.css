@@ -10115,11 +10115,9 @@ h2.side-events__title{
 .is-dark-theme .section-tasks .section-tasks__item-title button{
   color:var(--white);
 }
-.is-dark-theme .section-tasks__item--dark-color .section-tasks__item-title button{
-  color:var(--dark);
-}
-.is-dark-theme .section-tasks__item--dark-color .section-tasks__item-body-in{
-  color:#000;
+.is-dark-theme .section-tasks__item-title-icon:before,
+.is-dark-theme .section-tasks__item-title-icon:after{
+  background:var(--neutral-25);
 }
 .is-dark-theme .section-projects .tabs-titles__item:hover,
 .is-dark-theme .section-projects .tabs-titles__item.is-active{
@@ -12137,6 +12135,12 @@ table tr td:first-child{
   .is-dark-theme.main-page .header__in,
   .is-dark-theme.has-hero .header__in{
     border-color:rgba(255,255,255,0.3);
+  }
+  .is-dark-theme .section-tasks__item--dark-color .section-tasks__item-title button{
+    color:var(--dark);
+  }
+  .is-dark-theme .section-tasks__item--dark-color .section-tasks__item-body-in{
+    color:#000;
   }
   .is-dark-theme .section-reviews__content.swiper{
     border-top-color:var(--text-secondary);

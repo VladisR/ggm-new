@@ -1023,12 +1023,18 @@
             button
                 color var(--white)
 
-    .section-tasks__item--dark-color
-        .section-tasks__item-title
-            button
-                color var(--dark)
+    .section-tasks__item-title-icon
+        &:before,
+        &:after
+            background var(--neutral-25)
 
-        .section-tasks__item-body-in
+    .section-tasks__item--dark-color
+        @media (min-width: $mq.lg)
+            .section-tasks__item-title
+                button
+                    color var(--dark)
+
+            .section-tasks__item-body-in
                 color #000
 
     .section-projects
