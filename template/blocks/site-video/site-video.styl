@@ -1,8 +1,6 @@
 .site-video
     position relative
     margin lf(24px, 24.01px) 0
-    max-height 80svh
-    overflow hidden
     transform-style: preserve-3d;
     backface-visibility: hidden;
     &:last-child
@@ -20,6 +18,8 @@
     &__poster
         position relative
         display block
+        max-height 80svh
+        overflow hidden
 
     &__duration
         position absolute
@@ -129,6 +129,8 @@
         margin lf(36px, 100px) 0
         display flex
         flex-direction column
+        border-radius lf(6px, 10px)
+        overflow hidden
         // &:first-child
         //     margin-top 0
         // &:last-child
@@ -137,11 +139,20 @@
             &__container
                 display flex
                 flex-direction column
+                position relative
+
             &__poster
-                border-radius lf(6px, 10px)
-                overflow hidden
+                position absolute
+                left 0
+                top 0
                 height 100%
                 width 100%
+                pointer-events none
+                img
+                    display block
+                    width 100%
+                    height 100%
+                    object-fit cover
 
             &__row
                 position absolute
@@ -159,3 +170,18 @@
 
             &__duration
                 position static
+
+        &.is-playing,
+        &.is-paused
+            & ^[0]
+                &__poster
+                    opacity 0
+
+            video
+                opacity 1
+
+        video
+            width 100%
+            height 100%
+            display block
+            object-fit cover

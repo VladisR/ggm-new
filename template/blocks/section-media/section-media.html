@@ -15,17 +15,20 @@
         </div>
         <div elem="container">
             <div block="site-video" mods="type-2">
-                <a elem="container" target="_blank" href="https://youtu.be/n1uCd76LY_o?si=NzJAQX3MAOFFGuTw">
-                    <span elem="poster">
-                        <span elem="box">
-                            {% include "blocks/play-icon/play-icon.html" %}
-                        </span>
-                        <span elem="row">
-                            <div elem="name">G GATE MEDIA — </div>
-                            <span elem="duration"></span>
-                        </span>
+                <span elem="poster">
+                    <img loading="lazy" src="img/video-poster.jpg" alt="">
+                    <span elem="box">
+                        {% include "blocks/play-icon/play-icon.html" %}
                     </span>
-                </a>
+                    <span elem="row">
+                        <div elem="name">G GATE MEDIA — </div>
+                        <span elem="duration">01:24</span>
+                    </span>
+                </span>
+
+                <video width="856" height="480" controls preload playsinline>
+                    <source src="video/videoplayback.mp4#t=1" type="video/mp4">
+                </video>
             </div>
         </div>
     </div>
