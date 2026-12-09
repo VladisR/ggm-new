@@ -51,6 +51,10 @@
             font-weight 500
             line-height lf(40px, 60px)
             text-transform uppercase
+            background rgba(#000, 0.1)
+            display flex
+            justify-content center
+            align-items center
             &:before
                 content ''
                 position absolute
@@ -61,6 +65,7 @@
                 box-shadow inset 0 0 0 1px var(--neutral-500)
                 border-radius 100%
                 opacity 0.2
+                pointer-events none
 
         // span
         //     width 100%
@@ -69,6 +74,8 @@
 
         img
             display block
+            width 100%
+            height auto
 
     &__name
         font-weight 500

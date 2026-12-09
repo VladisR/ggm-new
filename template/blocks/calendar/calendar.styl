@@ -100,7 +100,7 @@
                 span
                     background var(--white)
                     padding-right 0
-                    padding-left lf(10px, all)
+                    // padding-left lf(10px, all)
     &__day
         flex none
         width lf(40px, all)
@@ -179,6 +179,16 @@
             &.swiper-slide
                 &:last-child
                     margin-right 0
+            &-name.desktop-visible
+                span
+                    &:after
+                        content ''
+                        position absolute
+                        left 0
+                        right 0
+                        height 10px
+                        background #fff
+                        bottom -10px
 
         .swiper-button
             display flex
