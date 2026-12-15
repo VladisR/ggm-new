@@ -4747,6 +4747,9 @@ body > .g-recaptcha{
   display:block;
   width:100%;
 }
+.format-description figure img[width="300"]{
+  width:min(76.3359vw, max(300px, 20.8333vw), 533.33px);
+}
 .format-description figure figcaption{
   margin-top:min(2.0356vw, max(8px, 0.5556vw), 14.22px);
   font-size:min(2.5445vw, max(0.625rem, 0.6944vw), 1.1113rem);
