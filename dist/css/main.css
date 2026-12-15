@@ -961,6 +961,7 @@ html{
 .header__lang{
   margin-left:min(4.0712vw, max(14.5px + 0.382vw, 1.3889vw), 35.56px);
   position:relative;
+  z-index:1;
 }
 .header__lang:hover .header__lang-button{
   color:var(--teal-400);
