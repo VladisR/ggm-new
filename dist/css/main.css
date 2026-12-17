@@ -763,6 +763,10 @@ html{
 .app.header-has-button .app__main{
   padding-top:calc(min(32.57vw, max(108.48px + 4.9666vw, 12.5vw), 320px) + var(--header-menu-offset, 0px));
 }
+.app.header-has-button.main-page .app__main,
+.app.header-has-button.has-hero .app__main{
+  padding-top:6px;
+}
 .footer{
   flex:none;
   background:var(--dark);
@@ -10987,6 +10991,10 @@ table tr td:first-child{
   .app.has-hero .app__main{
     padding-top:0;
     padding-bottom:0;
+  }
+  .app.header-has-button.main-page .app__main,
+  .app.header-has-button.has-hero .app__main{
+    padding-top:0;
   }
   .footer__first{
     display:flex;

@@ -386,6 +386,14 @@ html
             &__main
                 padding-top calc(lf(128px, 180px) + var(--header-menu-offset, 0px))
 
+        &.main-page,
+        &.has-hero
+            & ^[0]
+                &__main
+                    padding-top 6px
+                    @media (min-width: $mq.lg)
+                        padding-top 0
+
 @require '../blocks/**/*.styl'
 @require 'components/_keyframes';
 @require '_dark-theme';
