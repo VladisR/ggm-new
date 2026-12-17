@@ -2380,6 +2380,7 @@ blockquote .author-badge__name,
   margin:0;
   list-style:none;
   display:flex;
+  flex-wrap:nowrap;
 }
 .breadcrumb ol li{
   flex:none;
@@ -2390,6 +2391,10 @@ blockquote .author-badge__name,
   padding-left:0;
   color:var(--neutral-800);
   position:relative;
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
+  flex-shrink:0;
 }
 .breadcrumb ol li:last-child{
   padding-right:min(max(4.0712vw, -5.02px + 5.3486vw), 5vw, 128px);
@@ -2403,12 +2408,14 @@ blockquote .author-badge__name,
   position:absolute;
   right:0;
   top:50%;
+  display:block;
   transform:translateY(-50%);
   width:min(1.0178vw, max(4px + 0.001vw, 0.2785vw), 7.13px);
   height:min(1.0178vw, max(4px + 0.001vw, 0.2785vw), 7.13px);
   background:var(--neutral-400);
   border-radius:100%;
   margin-right:0;
+  flex-shrink:0;
 }
 .breadcrumb ol li a{
   text-decoration:none;
@@ -12807,6 +12814,12 @@ table tr td:first-child{
   }
 }
 @media (max-width: 992px){
+  .breadcrumb ol li,
+  .breadcrumb ol a,
+  .breadcrumb ol span{
+    white-space:nowrap;
+    flex-shrink:0;
+  }
   .is-dark-theme .hero-pricing__text{
     color:var(--neutral-25);
   }
