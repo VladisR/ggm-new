@@ -121,7 +121,7 @@
             margin-right auto
 
     @media (min-width: $mq.lg)
-        margin-top lf(-88px, -140px, (992 1440))
+        margin-top calc(lf(-88px, -140px, (992 1440)) - var(--header-menu-offset, 0px))
         min-height lf(532px, 560px, (992 1440))
         &__text
             max-width lf(580px, 640px)
@@ -138,7 +138,9 @@
     .hero-advertising
         margin-top -2.5%
         @media (min-width: $mq.md)
-            margin-top -10%
+            margin-top calc(-13% - var(--header-menu-offset, 0px))
+        @media (min-width: $mq.lg)
+            margin-top calc(-10% - var(--header-menu-offset, 0px))
 
 .hero-advertising
     &--alignment-top

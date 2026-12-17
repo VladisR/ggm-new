@@ -82,14 +82,14 @@
 
     @media (min-width: $mq.md)
         margin-top lf(-43px, -64px, (768 991))
-        padding-top lf(43px, 64px, (768 991))
+        // padding-top lf(43px, 64px, (768 991))
         &__button
             .site-button
                 width auto
 
     @media (min-width: $mq.lg)
-        margin-top lf(-136px, -180px, (992 1440))
-        padding-top lf(109.84px, 128.69px, (992 1440))
+        margin-top calc(lf(-136px, -180px, (992 1440)) - var(--header-menu-offset, 0px))
+        padding-top calc(lf(109.84px, 128.69px, (992 1440)) + var(--header-menu-offset, 0px))
         padding-bottom lf(40px, 80px)
         overflow hidden
 
@@ -136,6 +136,6 @@
             margin-top lf(-28px, -48px, (768 991))
         @media (min-width: $mq.lg)
             padding-top 0
-            margin-top lf(-158px, -180px (992 1440))
+            margin-top calc(lf(-158px, -180px (992 1440)) - var(--header-menu-offset, 0px))
             &__in
-                padding-top lf(150px, 175px)
+                padding-top calc(lf(150px, 175px) + var(--header-menu-offset, 0px))

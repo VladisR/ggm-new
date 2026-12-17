@@ -508,32 +508,26 @@ const headerInBlock = document.querySelector('.header__in');
 const heroes = document.querySelectorAll('.hero, .hero-pricing');
 
 if (header) {
-  // Проверяем один раз при инициализации, был ли класс изначально у body
-  const hasStartGhost = document.body.classList.contains('header-start-ghost');
+    // Проверяем один раз при инициализации, был ли класс изначально у body
+    const hasStartGhost = document.body.classList.contains('header-start-ghost');
 
-  const update = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 0);
+    const update = () => {
+        const isScrolled = window.scrollY > 0;
 
-    if (heroes.length > 0) {
-      const headerHeight = headerInBlock ? headerInBlock.offsetHeight : 0;
-      const isAnyHeroPassed = Array.from(heroes).some((hero) => {
-        const heroBottom = hero.getBoundingClientRect().bottom;
-        return (heroBottom / 3.5) <= headerHeight;
-      });
+        header.classList.toggle('is-scrolled', isScrolled);
+        header.classList.toggle('is-hero-passed', isScrolled);
 
-      header.classList.toggle('is-hero-passed', isAnyHeroPassed);
+        if (hasStartGhost) {
+            document.body.classList.toggle('header-start-ghost', !isScrolled);
+        }
+    };
 
-      if (hasStartGhost) {
-        document.body.classList.toggle('header-start-ghost', !isAnyHeroPassed);
-      }
-    }
-  };
-
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update); // после восстановления скролла и загрузки картинок
-  update(); // на случай, если скрипт выполняется уже после load
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update); // после восстановления скролла и загрузки картинок
+    update(); // на случай, если скрипт выполняется уже после load
 }
+
 
 
 
@@ -631,6 +625,42 @@ subMenus.forEach(ul => {
         parentLi.classList.add('has-sublevel');
     }
 });
+
+function initHeaderMenuVar() {
+  const menuList = document.querySelector('.header__menu > ul');
+  if (!menuList) return;
+
+  const updateMenuVar = () => {
+    const visibleItems = Array.from(menuList.children).filter(item => item.offsetParent !== null);
+
+    if (visibleItems.length < 2) {
+      document.documentElement.style.setProperty('--header-menu-offset', '0px');
+      return;
+    }
+
+    const tops = visibleItems.map(item => item.getBoundingClientRect().top);
+    const isWrapped = (Math.max(...tops) - Math.min(...tops)) > 10;
+
+    if (isWrapped) {
+      const offset = Math.round(menuList.offsetHeight / 2);
+      document.documentElement.style.setProperty('--header-menu-offset', `${offset}px`);
+    } else {
+      document.documentElement.style.setProperty('--header-menu-offset', '0px');
+    }
+  };
+
+  updateMenuVar();
+
+  const observer = new ResizeObserver(updateMenuVar);
+  observer.observe(menuList);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHeaderMenuVar);
+} else {
+  initHeaderMenuVar();
+}
+
 
 // ai-search.js
 document.addEventListener('DOMContentLoaded', () => {

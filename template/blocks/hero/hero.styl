@@ -27,7 +27,7 @@
             width 100%
             position relative
             margin-top -110px
-            padding 50px lf(16px, 108px) 32px
+            padding calc(50px + var(--header-menu-offset, 0px)) lf(16px, 108px) 32px
             display flex
             flex-direction column
             position relative
@@ -124,7 +124,7 @@
                 min-height 100svh
                 margin-top 0
                 justify-content center
-                padding-top lf(109px, 128px)
+                padding-top calc(lf(109px, 128px) + var(--header-menu-offset, 0px))
                 &:after,
                 &:before
                     opacity 0
@@ -214,7 +214,7 @@
                 &__item
                     &-in
                         min-height lf(488, all)
-                        padding-top lf(109px, 140px)
+                        padding-top calc(lf(109px, 140px) + var(--header-menu-offset, 0px))
                     &-text
                         display: -webkit-box;
                         -webkit-line-clamp: 2;

@@ -226,6 +226,10 @@
                     overflow: hidden;
                     font-size lf(18, all)
                     line-height lf(28px, all)
+                &:hover
+                    & ^[0]
+                        &__item-title
+                            color var(--neutral-900)
 
         @media (min-width: $mq.lg)
             & ^[0]
@@ -243,7 +247,6 @@
     margin-bottom 0
 
 .masonry-grid
-
     &--center
         @media (min-width: $mq.lg)
             text-align center
@@ -280,7 +283,7 @@
                 &:hover
                     & ^[0]
                         &__item-title
-                            color var(--teal-200)
+                            color var(--neutral-200)
 
 .masonry-grid
     +
