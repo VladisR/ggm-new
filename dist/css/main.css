@@ -1121,7 +1121,7 @@ html{
   padding-right:clamp(25px, -10.48px + 11.828vw, 36px);
   margin-left:min(max(12px, 0.8333vw), 21.33px);
   outline:none;
-  font-size:min(3.5623vw, max(0.8281rem + 0.191vw, 1.1111vw), 1.7775rem);
+  font-size:min(4.0712vw, max(1rem, 1.1111vw), 1.7775rem);
   color:var(--neutral-900);
 }
 .header__search-row input::-webkit-search-cancel-button{
