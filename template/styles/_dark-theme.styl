@@ -80,8 +80,9 @@
 
 
     .site-button
-        &:not(.site-button--ghost)
+        &:not(.site-button--ghost):not([disabled])
             background var(--teal-300)
+
         &:hover
             background var(--teal-200)
     .h-button
