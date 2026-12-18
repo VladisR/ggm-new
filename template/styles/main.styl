@@ -294,10 +294,11 @@ table
 input,
 textarea,
 button
-    -webkit-appearance: none;
-    appearance: none;
-    background-image: none;
-    box-shadow: none;
+    -webkit-appearance none
+    appearance none
+    background-image none
+    box-shadow none
+    color inherit
 
 .desctop-center
     margin-bottom lf(36px, 48px)
@@ -403,6 +404,8 @@ body .wp-block-table {
   /* таблицы в контенте */
   display: block;
   padding-bottom: 7px; /* отступ для скроллбара */
+  width: 100%;
+  -webkit-overflow-scrolling: touch
 }
 
 /* По таблицам преследуется цель адаптивной ширины для читабельности текста на мобильных устройствах. Скролл у таблиц должен отсутствовать, если в таблице мало колонок или иначе говоря, текст в таблицах и так читабельный. */
@@ -415,6 +418,9 @@ body .app__content .wp-block-table table {
   --table-col-min: 150px; /* мин. ширина одной колонки, подстроить при необходимости */
   width: 100%;
   min-width: calc(var(--table-cols, 2) * var(--table-col-min, 150px));
+  width: max-content; /* заставляет таблицу растянуться по контенту, а не сжиматься */
+  min-width: 100%;    /* чтобы на десктопе она не стала уже контейнера */
+  table-layout: auto; /* отменяет сжатие от .has-fixed-layout */
 }
 
 body .app__content .wp-block-table table:has(td:nth-child(3)) { --table-cols: 3; }
@@ -452,7 +458,7 @@ body .app__content .wp-block-table table:has(td:nth-child(10)) { --table-cols: 1
     /* Проверить и уточнить поведение таблицы с большим количеством колонок. Нужна ли прокрутка таблицам на десктоп если много колонок для читабельности текста */
   }
   body .wp-block-table {
-    padding-bottom: 0; /* на десктоп убирается отступ под скроллбар */
+    padding-bottom: 0;
   }
   .wp-block-table table tr th, table tr th,
   .wp-block-table table tr td:first-child, table tr td:first-child {
@@ -463,6 +469,10 @@ body .app__content .wp-block-table table:has(td:nth-child(10)) { --table-cols: 1
     width: 220px;
   }
 }
+
+
+
+
 /* Конец правок для стилей фронтенд сборки */
 
 

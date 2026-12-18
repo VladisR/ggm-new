@@ -85,10 +85,17 @@
 
         &:hover
             background var(--teal-200)
-    .h-button
-        &:hover
-            background var(--teal-200)
 
+    .h-button
+        &:active
+            background var(--teal-200)
+        @media (min-width: $mq.lg)
+            &:hover
+                background var(--teal-200)
+
+    .is-opened
+        .h-button
+            background var(--teal-200)
     ul li
         &:before
             background var(--teal-300)

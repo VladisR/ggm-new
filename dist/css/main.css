@@ -693,6 +693,7 @@ button{
        appearance:none;
   background-image:none;
   box-shadow:none;
+  color:inherit;
 }
 .desctop-center{
   margin-bottom:min(9.1603vw, max(31.5px + 1.1461vw, 3.3333vw), 85.33px);
@@ -950,15 +951,21 @@ html{
   transition:0.25s background;
   outline:none;
 }
-.header .h-button:hover{
+.header .h-button:active{
   background:var(--teal-400);
 }
-.header .h-button:hover .svg-icon{
+.header .h-button:active .svg-icon{
   fill:var(--white);
 }
 .header .h-button .svg-icon svg{
   width:100%;
   height:100%;
+}
+.header .is-opened .h-button{
+  background:var(--teal-400);
+}
+.header .is-opened .h-button .svg-icon{
+  fill:var(--white);
 }
 .header__lang{
   margin-left:min(4.0712vw, max(14.5px + 0.382vw, 1.3889vw), 35.56px);
@@ -8039,6 +8046,7 @@ button.search-form__reset .svg-icon{
   display:block;
   font-weight:500;
   width:100%;
+  color:currentColor;
 }
 .section-tasks__item-body{
   display:none;
@@ -9225,7 +9233,10 @@ h2.side-events__title{
 .is-dark-theme .site-button:hover{
   background:var(--teal-200);
 }
-.is-dark-theme .h-button:hover{
+.is-dark-theme .h-button:active{
+  background:var(--teal-200);
+}
+.is-dark-theme .is-opened .h-button{
   background:var(--teal-200);
 }
 .is-dark-theme ul li:before{
@@ -10301,12 +10312,18 @@ h2.side-events__title{
 body .wp-block-table{
   display:block;
   padding-bottom:7px;
+  width:100%;
+  -webkit-overflow-scrolling:touch;
 }
 body .app__content .wp-block-table table{
   --table-cols:2;
   --table-col-min:150px;
   width:100%;
   min-width:calc(var(--table-cols, 2) * var(--table-col-min, 150px));
+  width:-moz-max-content;
+  width:max-content;
+  min-width:100%;
+  table-layout:auto;
 }
 body .app__content .wp-block-table table:has(td:nth-child(3)){
   --table-cols:3;
@@ -11062,6 +11079,12 @@ table tr td:first-child{
   }
   .header__in{
     border-bottom:1px solid var(--neutral-300);
+  }
+  .header .h-button:hover{
+    background:var(--teal-400);
+  }
+  .header .h-button:hover .svg-icon{
+    fill:var(--white);
   }
   .header__search-row{
     width:min(max(350px, 150.71px + 20.0893vw, 30.5556vw), 782.22px);
@@ -12202,6 +12225,9 @@ table tr td:first-child{
   .typography-alt h3,
   .typography-alt .h3{
     letter-spacing:-0.05em;
+  }
+  .is-dark-theme .h-button:hover{
+    background:var(--teal-200);
   }
   .is-dark-theme .featured-articles{
     background:none;
