@@ -1,5 +1,7 @@
-// masonry-grid.js
 window.desktopBreakpoint = 991;
+
+const MASONRY_GRID = '.js-mansory-grid';
+const MASONRY_ITEM = '.js-mansory-item';
 
 window.initMasonry = function(gridSelector, itemSelector) {
     const grids = document.querySelectorAll(gridSelector);
@@ -39,6 +41,7 @@ function buildMobileMasonry(grid, itemSelector) {
     for (let chunkStart = 0; chunkStart < items.length; chunkStart += chunkSize) {
         const chunk = items.slice(chunkStart, chunkStart + chunkSize);
         const columns = [];
+
         for (let c = 0; c < columnsCount; c++) {
             const col = document.createElement('div');
             col.className = 'masonry-column';
@@ -49,6 +52,7 @@ function buildMobileMasonry(grid, itemSelector) {
             const columnIndex = Math.floor(index / itemsPerColumn);
             columns[columnIndex].appendChild(item);
         });
+
         columns.forEach(col => {
             if (col.childElementCount > 0) fragment.appendChild(col);
         });
@@ -59,6 +63,7 @@ function buildMobileMasonry(grid, itemSelector) {
 
 function destroyMobileMasonry(grid, itemSelector) {
     const columns = grid.querySelectorAll('.masonry-column');
+
     columns.forEach(col => {
         const items = col.querySelectorAll(itemSelector);
         items.forEach(item => grid.appendChild(item));
@@ -68,6 +73,7 @@ function destroyMobileMasonry(grid, itemSelector) {
 
 function destroyDesktopMasonry(grid, itemSelector) {
     const items = grid.querySelectorAll(itemSelector);
+
     items.forEach(item => {
         item.style.marginTop = '';
         item.style.order = '';
@@ -114,6 +120,7 @@ function buildDesktopMasonry(grid, itemSelector) {
                 });
             } else {
                 rowItems.sort((a, b) => b.height - a.height);
+
                 const sortedCols = colHeights
                     .map((h, index) => ({ h, index }))
                     .sort((a, b) => a.h - b.h);
@@ -158,41 +165,46 @@ function buildDesktopMasonry(grid, itemSelector) {
     });
 }
 
-setTimeout(() => {
-    window.initMasonry('.js-mansory-grid', '.js-mansory-item');
-}, 100);
+let masonryTimeout;
 
-let resizeTimeout;
-window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-        window.initMasonry('.js-mansory-grid', '.js-mansory-item');
+function scheduleMasonry() {
+    clearTimeout(masonryTimeout);
+    masonryTimeout = setTimeout(() => {
+        window.initMasonry(MASONRY_GRID, MASONRY_ITEM);
     }, 100);
-});
+}
 
+function onMediaReady(event) {
+    if (event.target instanceof Element && event.target.closest(MASONRY_GRID)) {
+        scheduleMasonry();
+    }
+}
+
+// load, error и loadedmetadata не всплывают, поэтому ловим их на фазе захвата
+document.addEventListener('load', onMediaReady, true);
+document.addEventListener('error', onMediaReady, true);
+document.addEventListener('loadedmetadata', onMediaReady, true);
+
+window.addEventListener('resize', scheduleMasonry);
+document.fonts.ready.then(scheduleMasonry);
+
+scheduleMasonry();
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Находим все карточки с классом js-mansory-item
-  const gridItems = document.querySelectorAll('.js-mansory-item');
+    const gridItems = document.querySelectorAll(MASONRY_ITEM);
 
-  gridItems.forEach(item => {
-    // Внутри каждой карточки находим тег <video>
-    const video = item.querySelector('video');
+    gridItems.forEach(item => {
+        const video = item.querySelector('video');
+        if (!video) return;
 
-    // Если видео в блоке нет, пропускаем его
-    if (!video) return;
+        item.addEventListener('mouseenter', () => {
+            video.play().catch(error => {
+                console.log('Автовоспроизведение заблокировано:', error);
+            });
+        });
 
-    // При наведении мыши на карточку — запускаем видео
-    item.addEventListener('mouseenter', () => {
-      video.play().catch(error => {
-        // Ловим возможные блокировки браузера
-        console.log("Автовоспроизведение заблокировано:", error);
-      });
+        item.addEventListener('mouseleave', () => {
+            video.pause();
+        });
     });
-
-    // Когда мышь уходит с карточки — ставим на паузу
-    item.addEventListener('mouseleave', () => {
-      video.pause();
-    });
-  });
 });
