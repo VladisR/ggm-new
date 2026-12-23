@@ -90,7 +90,11 @@
 
     @media (min-width: $mq.lg)
         &__item
+            &:before,
+            &:after
+                opacity 0.82
             &:before
+                content ''
                 content ''
                 position absolute
                 left 0

@@ -11669,6 +11669,10 @@ table tr td:first-child{
   .header-has-button .hero-pricing__in{
     padding-top:calc(min(max(150px, 94.64px + 5.5804vw, 12.1528vw), 311.11px) + var(--header-menu-offset, 0px));
   }
+  .hero__item:before,
+  .hero__item:after{
+    opacity:0.82;
+  }
   .hero__item:before{
     content:'';
     position:absolute;
