@@ -212,6 +212,12 @@
         @media (min-width: $mq.lg)
             & ^[0]
                 &__item
+                    &:before,
+                    &:after
+                        opacity 0.83
+                    &:after
+                        height lf(203px, all)
+                        background: linear-gradient(359.53deg, rgba(16, 16, 19, 0.9) 0%, rgba(16, 16, 19, 0) 90%);
                     &-in
                         min-height lf(488, all)
                         padding-top calc(lf(109px, 140px) + var(--header-menu-offset, 0px))

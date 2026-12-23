@@ -11780,6 +11780,14 @@ table tr td:first-child{
   .header-has-button .hero__item-image{
     margin-top:0;
   }
+  .hero--inner .hero__item:before,
+  .hero--inner .hero__item:after{
+    opacity:0.83;
+  }
+  .hero--inner .hero__item:after{
+    height:min(51.6539vw, max(203px, 14.0972vw), 360.89px);
+    background:linear-gradient(359.53deg, rgba(16,16,19,0.9) 0%, rgba(16,16,19,0) 90%);
+  }
   .hero--inner .hero__item-in{
     min-height:min(124.173vw, max(30.5rem, 33.8889vw), 54.2225rem);
     padding-top:calc(min(max(109px, 40.36px + 6.9196vw, 9.7222vw), 248.89px) + var(--header-menu-offset, 0px));
