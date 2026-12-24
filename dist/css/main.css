@@ -10322,7 +10322,6 @@ body .app__content .wp-block-table table{
   --table-col-min:150px;
   width:100%;
   min-width:calc(var(--table-cols, 2) * var(--table-col-min, 150px));
-  table-layout:auto;
 }
 body .app__content .wp-block-table table:has(td:nth-child(3)){
   --table-cols:3;
