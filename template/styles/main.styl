@@ -368,8 +368,7 @@ html
         padding calc(lf(77px, 180px) + var(--header-menu-offset, 0px)) 0 lf(60px, 120px)
 
 .app
-    &.main-page,
-    &.has-hero
+    &.main-page
         & ^[0]
             &__main
                 padding-top 0
@@ -378,6 +377,12 @@ html
                 &__main
                     padding-top 0
                     padding-bottom 0
+    &.has-hero
+        & ^[0]
+            &__main
+                padding-top 0
+                @media (min-width: $mq.lg)
+                    padding-top 0
 
 .app
     &.header-has-button
